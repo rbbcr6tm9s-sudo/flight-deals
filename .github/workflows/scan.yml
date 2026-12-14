@@ -25,8 +25,7 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Scan
         env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SECRETS_JSON: ${{ toJSON(secrets) }}
         run: python scanner.py
       - name: Save results
         if: always()
