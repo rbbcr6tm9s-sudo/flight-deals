@@ -82,6 +82,39 @@ def google_link(route: dict, cabin: str, day: str, cfg: dict) -> str:
 
 
 # ---------------------------------------------------------------- fetching
+def secret(name: str) -> str | None:
+    """קורא סוד מהסביבה, או מתוך SECRETS_JSON (כל הסודות של GitHub)."""
+    if os.getenv(name):
+        return os.getenv(name)
+    try:
+        return json.loads(os.getenv("SECRETS_JSON") or "{}").get(name)
+    except ValueError:
+        return None
+
+
+class _BeeResponse:
+    def __init__(self, r, url: str):
+        self.text, self.url, self.status_code, self._r = r.text, url, r.status_code, r
+
+    def raise_for_status(self):
+        if not self._r.ok:
+            raise RuntimeError(f"ScrapingBee {self.status_code}: {self.text[:200]}")
+
+
+class BeeClient:
+    """שולח את הבקשות לגוגל דרך ScrapingBee, כדי שגוגל לא יחסום את GitHub."""
+
+    def __init__(self, key: str):
+        import requests
+        self.key, self.requests = key, requests
+
+    def get(self, url, **_):
+        r = self.requests.get("https://app.scrapingbee.com/api/v1/", timeout=150, params={
+            "api_key": self.key, "url": url, "custom_google": "true",
+            "render_js": "false", "country_code": "us"})
+        return _BeeResponse(r, url)
+
+
 class GoogleSource:
     """שליפת המחיר הזול ביותר לתאריך מ-Google Flights (ספריית fli)."""
 
@@ -96,6 +129,14 @@ class GoogleSource:
         self.build = build_flight_segments
         self.client = SearchFlights()
         self.cfg = cfg
+        self.proxied = False
+        key = secret("SCRAPINGBEE_API_KEY")
+        if key:
+            import fli.search._tfs as tfs
+            tfs.PAGE_FETCH_ATTEMPTS = 1  # כל ניסיון עולה קרדיטים — בלי ניסיונות חוזרים
+            self.client.client = BeeClient(key)
+            self.proxied = True
+            print("משתמש ב-ScrapingBee")
 
     def cheapest(self, route: dict, cabin: str, day: str) -> dict | None:
         segs, trip_type = self.build(
@@ -214,7 +255,7 @@ def filter_new_alerts(deals: list[dict], alerted: dict, cfg: dict, today: date) 
 
 # ---------------------------------------------------------------- telegram
 def send_telegram(text: str) -> None:
-    token, chat = os.getenv("TELEGRAM_BOT_TOKEN"), os.getenv("TELEGRAM_CHAT_ID")
+    token, chat = secret("TELEGRAM_BOT_TOKEN"), secret("TELEGRAM_CHAT_ID")
     if not token or not chat:
         print("[telegram לא מוגדר — ההודעה מודפסת במקום]\n" + text)
         return
@@ -274,37 +315,45 @@ def main() -> int:
     today = datetime.now(timezone.utc).date()
     source = DemoSource(cfg) if args.demo else GoogleSource(cfg)
     days = dates_for_today(cfg, today)
+    first_run = not OBS_FILE.exists() and not args.demo
+    if first_run:
+        print("ריצה ראשונה: בדיקה קטנה על תאריך אחד בלבד")
+        days = days[:1]
     if args.limit:
         days = days[: args.limit]
+    cap = int(cfg.get("max_requests_per_run", 10**6))
 
     history = []
     if OBS_FILE.exists():
         with open(OBS_FILE, encoding="utf-8") as f:
             history = list(csv.DictReader(f))
 
-    today_obs, ok, fail = [], 0, 0
-    total = len(cfg["routes"]) * len(cfg["cabins"]) * len(days)
-    print(f"סורק {total} חיפושים ({len(days)} תאריכים)…", flush=True)
-    for route in cfg["routes"]:
-        for cabin in cfg["cabins"]:
-            for day in days:
-                try:
-                    res = source.cheapest(route, cabin, day)
-                    ok += 1
-                except Exception as e:  # noqa: BLE001
-                    fail += 1
-                    print(f"  ✗ {route['name']} {cabin} {day}: {type(e).__name__}: {e}"[:200])
-                    res = None
-                if res:
-                    today_obs.append({"scan_date": today.isoformat(), "route": route["name"],
-                                      "cabin": cabin, "depart_date": day, **res})
-                if not args.demo:
-                    time.sleep(args.sleep * random.uniform(0.7, 1.3))
+    today_obs, ok, fail, streak, aborted = [], 0, 0, 0, ""
+    jobs = [(r, c, d) for d in days for r in cfg["routes"] for c in cfg["cabins"]][:cap]
+    print(f"סורק {len(jobs)} חיפושים ({len(days)} תאריכים)…", flush=True)
+    for route, cabin, day in jobs:
+        try:
+            res = source.cheapest(route, cabin, day)
+            ok, streak = ok + 1, 0
+        except Exception as e:  # noqa: BLE001
+            fail, streak = fail + 1, streak + 1
+            print(f"  ✗ {route['name']} {cabin} {day}: {type(e).__name__}: {e}"[:300], flush=True)
+            res = None
+            if streak >= 6:
+                aborted = f"{type(e).__name__}: {e}"[:300]
+                print("6 כשלונות ברצף — עוצר כדי לא לבזבז קרדיטים")
+                break
+        if res:
+            today_obs.append({"scan_date": today.isoformat(), "route": route["name"],
+                              "cabin": cabin, "depart_date": day, **res})
+            print(f"  ✓ {route['name']} {cabin} {day}: {res['price']} {res['currency']}", flush=True)
+        if not args.demo and not getattr(source, "proxied", False):
+            time.sleep(args.sleep * random.uniform(0.7, 1.3))
     print(f"הצלחות: {ok}, כשלונות: {fail}, מחירים: {len(today_obs)}")
 
     if not today_obs:
         send_telegram("⚠️ סורק הטיסות לא הצליח להביא אף מחיר היום. "
-                      "ייתכן שגוגל שינה משהו — צריך לבדוק.")
+                      "ייתכן שנגמרו הקרדיטים ב-ScrapingBee או שגוגל שינה משהו.\n" + aborted)
         return 1
 
     # מציאות (לפני הוספת התצפיות של היום להיסטוריה)
@@ -312,7 +361,9 @@ def main() -> int:
     alerted = load_json(ALERTED_FILE, {})
     fresh = filter_new_alerts(deals, alerted, cfg, today)
     routes_by_name = {r["name"]: r for r in cfg["routes"]}
-    if fresh:
+    if first_run:
+        send_telegram(f"✅ סורק הטיסות עובד! בבדיקה הראשונה נמצאו {len(today_obs)} מחירים.")
+    elif fresh:
         send_telegram(format_alert(fresh, cfg, routes_by_name))
     print(f"מציאות: {len(deals)} (חדשות: {len(fresh)})")
 

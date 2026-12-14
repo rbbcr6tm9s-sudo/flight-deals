@@ -17,7 +17,11 @@ days_to: 150
 
 # כל ריצה בודקת תאריך אחד מכל X ימים, ומזיזה את נקודת ההתחלה בכל יום,
 # כך שבתוך X ימים כל התאריכים בטווח נבדקים
-date_step: 4
+# (כל חיפוש עולה 20 קרדיטים ב-ScrapingBee. תוכנית 19$ = 75,000 קרדיטים = ~120 חיפושים ביום)
+date_step: 15
+
+# תקרת ביטחון: מקסימום חיפושים בריצה אחת
+max_requests_per_run: 120
 
 # מחלקות לסריקה: economy / premium_economy / business / first
 cabins: [economy, premium_economy, business]
