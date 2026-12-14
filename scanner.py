@@ -1,0 +1,343 @@
+"""סורק טיסות זולות — שלב 1.
+
+מה הסקריפט עושה בכל ריצה:
+1. בודק מחירים ב-Google Flights לכל מסלול × מחלקה × תאריך (לפי config.yaml)
+2. שומר היסטוריה ב-data/observations.csv ותמונת מצב עדכנית ב-data/latest.json
+3. מזהה מציאות לפי החוקים בקונפיג ושולח התראה לטלגרם
+4. בונה לוח מחירים (docs/index.html) לצפייה מהטלפון
+
+הרצה:  python scanner.py            (סריקה אמיתית)
+       python scanner.py --demo     (נתונים מדומים, לבדיקה בלי אינטרנט)
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import os
+import random
+import statistics
+import sys
+import time
+import urllib.parse
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).parent
+DATA = ROOT / "data"
+OBS_FILE = DATA / "observations.csv"
+LATEST_FILE = DATA / "latest.json"
+ALERTED_FILE = DATA / "alerted.json"
+DASHBOARD = ROOT / "docs" / "index.html"
+
+CABIN_HE = {
+    "economy": "אקונומי",
+    "premium_economy": "פרימיום אקונומי",
+    "business": "עסקים",
+    "first": "ראשונה",
+}
+OBS_FIELDS = ["scan_date", "route", "cabin", "depart_date", "price", "currency",
+              "airline", "stops", "duration_min"]
+
+
+# ---------------------------------------------------------------- helpers
+def load_config() -> dict:
+    with open(ROOT / "config.yaml", encoding="utf-8") as f:
+        return yaml.safe_load(f)
+
+
+def load_json(path: Path, default):
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
+    return default
+
+
+def save_json(path: Path, obj) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def dates_for_today(cfg: dict, today: date) -> list[str]:
+    """תאריך אחד מכל date_step ימים, עם הזזה יומית כדי לכסות את כל הטווח."""
+    step = max(1, int(cfg["date_step"]))
+    offset = today.toordinal() % step
+    out = []
+    d = cfg["days_from"] + offset
+    while d <= cfg["days_to"]:
+        out.append((today + timedelta(days=d)).isoformat())
+        d += step
+    return out
+
+
+def google_link(route: dict, cabin: str, day: str, cfg: dict) -> str:
+    cabin_txt = {"economy": "economy", "premium_economy": "premium economy",
+                 "business": "business class", "first": "first class"}[cabin]
+    q = (f"Flights from {route['from'][0]} to {route['to'][0]} on {day} "
+         f"one way {cabin_txt}")
+    return ("https://www.google.com/travel/flights?q=" + urllib.parse.quote(q)
+            + f"&curr={cfg['currency']}")
+
+
+# ---------------------------------------------------------------- fetching
+class GoogleSource:
+    """שליפת המחיר הזול ביותר לתאריך מ-Google Flights (ספריית fli)."""
+
+    def __init__(self, cfg: dict):
+        from fli.models import (Airport, FlightSearchFilters, MaxStops,
+                                PassengerInfo, SeatType, SortBy)
+        from fli.core.builders import build_flight_segments
+        from fli.search import SearchFlights
+
+        self.Airport, self.FSF, self.MaxStops = Airport, FlightSearchFilters, MaxStops
+        self.PI, self.SeatType, self.SortBy = PassengerInfo, SeatType, SortBy
+        self.build = build_flight_segments
+        self.client = SearchFlights()
+        self.cfg = cfg
+
+    def cheapest(self, route: dict, cabin: str, day: str) -> dict | None:
+        segs, trip_type = self.build(
+            origin=[self.Airport[c] for c in route["from"]],
+            destination=[self.Airport[c] for c in route["to"]],
+            departure_date=day,
+        )
+        filters = self.FSF(
+            trip_type=trip_type,
+            passenger_info=self.PI(adults=int(self.cfg.get("adults", 1))),
+            flight_segments=segs,
+            stops=self.MaxStops.ANY,
+            seat_type=self.SeatType[cabin.upper()],
+            sort_by=self.SortBy.CHEAPEST,
+        )
+        results = self.client.search(filters, top_n=1, currency=self.cfg["currency"])
+        best = None
+        for r in results or []:
+            r = r[0] if isinstance(r, tuple) else r
+            if r.price is None:
+                continue
+            if best is None or r.price < best.price:
+                best = r
+        if best is None:
+            return None
+        airlines = []
+        for leg in best.legs:
+            name = leg.airline.value if hasattr(leg.airline, "value") else str(leg.airline)
+            if name not in airlines:
+                airlines.append(name)
+        return {
+            "price": round(float(best.price)),
+            "currency": best.currency or self.cfg["currency"],
+            "airline": " + ".join(airlines),
+            "stops": best.stops,
+            "duration_min": best.duration,
+        }
+
+
+class DemoSource:
+    """נתונים מדומים לבדיקת המערכת בלי חיבור לגוגל."""
+
+    BASE = {"economy": 1.0, "premium_economy": 1.7, "business": 3.4, "first": 6.0}
+    ROUTE_BASE = {"טוקיו": 260, "אוסקה": 240, "בנגקוק": 210, "פורטלנד": 720}
+
+    def __init__(self, cfg: dict):
+        self.cfg = cfg
+
+    def cheapest(self, route: dict, cabin: str, day: str) -> dict | None:
+        rb = next((v for k, v in self.ROUTE_BASE.items() if k in route["name"]), 400)
+        rnd = random.Random(f"{route['name']}{cabin}{day}{date.today()}")
+        price = rb * self.BASE[cabin] * rnd.uniform(0.8, 1.25)
+        if rnd.random() < 0.03:  # מדי פעם "מציאה"
+            price *= 0.55
+        return {"price": round(price), "currency": self.cfg["currency"],
+                "airline": rnd.choice(["EVA Air", "China Airlines", "Starlux", "JAL"]),
+                "stops": 0 if "פורטלנד" not in route["name"] else 1,
+                "duration_min": rnd.randint(180, 900)}
+
+
+# ---------------------------------------------------------------- deals
+def baseline(history: list[dict], route: str, cabin: str, since: str) -> tuple[float | None, int]:
+    prices = [float(h["price"]) for h in history
+              if h["route"] == route and h["cabin"] == cabin and h["scan_date"] >= since]
+    if not prices:
+        return None, 0
+    return statistics.median(prices), len(prices)
+
+
+def find_deals(cfg: dict, today_obs: list[dict], history: list[dict], today: date) -> list[dict]:
+    rules = cfg["deals"]
+    since = (today - timedelta(days=rules["history_days"])).isoformat()
+    econ = {(o["route"], o["depart_date"]): o["price"]
+            for o in today_obs if o["cabin"] == "economy"}
+    ratio_key = {"premium_economy": "premium_economy_max_ratio",
+                 "business": "business_max_ratio", "first": "first_max_ratio"}
+    targets = rules.get("targets") or {}
+    deals = []
+    for o in today_obs:
+        reasons = []
+        # 1) ירידה חדה מהמחיר הרגיל
+        base, n = baseline(history, o["route"], o["cabin"], since)
+        if base and n >= rules["min_history"]:
+            drop = 100 * (1 - o["price"] / base)
+            if drop >= rules["drop_pct"]:
+                reasons.append(f"זול ב-{drop:.0f}% מהרגיל (~{base:.0f})")
+        # 2) פרימיום זול ביחס לאקונומי
+        if o["cabin"] in ratio_key and (o["route"], o["depart_date"]) in econ:
+            e = econ[(o["route"], o["depart_date"])]
+            ratio = o["price"] / e if e else 99
+            if ratio <= rules[ratio_key[o["cabin"]]]:
+                reasons.append(f"רק פי {ratio:.1f} מאקונומי ({e})")
+        # 3) מחיר יעד
+        t = (targets.get(o["route"]) or {}).get(o["cabin"])
+        if t and o["price"] <= t:
+            reasons.append(f"מתחת למחיר היעד ({t})")
+        if reasons:
+            deals.append({**o, "reasons": reasons})
+    return deals
+
+
+def filter_new_alerts(deals: list[dict], alerted: dict, cfg: dict, today: date) -> list[dict]:
+    # ניקוי התראות על תאריכים שעברו
+    for k in [k for k in alerted if k.split("|")[2] < today.isoformat()]:
+        del alerted[k]
+    fresh = []
+    drop = cfg["deals"]["realert_drop_pct"] / 100
+    for d in deals:
+        key = f"{d['route']}|{d['cabin']}|{d['depart_date']}"
+        prev = alerted.get(key)
+        if prev is None or d["price"] <= prev * (1 - drop):
+            alerted[key] = d["price"]
+            fresh.append(d)
+    return fresh
+
+
+# ---------------------------------------------------------------- telegram
+def send_telegram(text: str) -> None:
+    token, chat = os.getenv("TELEGRAM_BOT_TOKEN"), os.getenv("TELEGRAM_CHAT_ID")
+    if not token or not chat:
+        print("[telegram לא מוגדר — ההודעה מודפסת במקום]\n" + text)
+        return
+    import requests
+    for chunk in [text[i:i + 3800] for i in range(0, len(text), 3800)]:
+        r = requests.post(f"https://api.telegram.org/bot{token}/sendMessage",
+                          data={"chat_id": chat, "text": chunk, "parse_mode": "HTML",
+                                "disable_web_page_preview": "true"}, timeout=30)
+        if not r.ok:
+            print("Telegram error:", r.status_code, r.text[:300])
+
+
+def format_alert(deals: list[dict], cfg: dict, routes_by_name: dict) -> str:
+    deals = sorted(deals, key=lambda d: (d["route"], d["cabin"], d["depart_date"]))[:25]
+    lines = [f"✈️ <b>{len(deals)} מציאות חדשות</b>\n"]
+    for d in deals:
+        dt = datetime.strptime(d["depart_date"], "%Y-%m-%d").strftime("%d/%m/%y")
+        stops = "ישירה" if d["stops"] == 0 else f"{d['stops']} עצירות"
+        link = google_link(routes_by_name[d["route"]], d["cabin"], d["depart_date"], cfg)
+        lines.append(
+            f"<b>{d['route']}</b> · {CABIN_HE[d['cabin']]}\n"
+            f"📅 {dt} · 💰 <b>{d['price']} {d['currency']}</b> · {d['airline']} · {stops}\n"
+            f"• " + "\n• ".join(d["reasons"]) + f"\n<a href=\"{link}\">פתח בגוגל טיסות</a>\n")
+    return "\n".join(lines)
+
+
+# ---------------------------------------------------------------- dashboard
+def build_dashboard(cfg: dict, latest: dict, deals_today: list[dict], updated: str) -> None:
+    template = (ROOT / "dashboard_template.html").read_text(encoding="utf-8")
+    payload = {
+        "updated": updated,
+        "currency": cfg["currency"],
+        "cabins": cfg["cabins"],
+        "cabin_he": CABIN_HE,
+        "routes": [r["name"] for r in cfg["routes"]],
+        "links": {r["name"]: {c: google_link(r, c, "DATE", cfg) for c in cfg["cabins"]}
+                  for r in cfg["routes"]},
+        "latest": latest,
+        "deals": [{k: d[k] for k in ("route", "cabin", "depart_date", "price",
+                                     "airline", "stops", "reasons")} for d in deals_today],
+    }
+    html = template.replace("/*__DATA__*/null",
+                            json.dumps(payload, ensure_ascii=False).replace("</", "<\\/"))
+    DASHBOARD.parent.mkdir(parents=True, exist_ok=True)
+    DASHBOARD.write_text(html, encoding="utf-8")
+
+
+# ---------------------------------------------------------------- main
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--demo", action="store_true", help="נתונים מדומים")
+    ap.add_argument("--limit", type=int, default=0, help="מספר תאריכים מקסימלי (לבדיקה)")
+    ap.add_argument("--sleep", type=float, default=1.5, help="השהיה בין בקשות (שניות)")
+    args = ap.parse_args()
+
+    cfg = load_config()
+    today = datetime.now(timezone.utc).date()
+    source = DemoSource(cfg) if args.demo else GoogleSource(cfg)
+    days = dates_for_today(cfg, today)
+    if args.limit:
+        days = days[: args.limit]
+
+    history = []
+    if OBS_FILE.exists():
+        with open(OBS_FILE, encoding="utf-8") as f:
+            history = list(csv.DictReader(f))
+
+    today_obs, ok, fail = [], 0, 0
+    total = len(cfg["routes"]) * len(cfg["cabins"]) * len(days)
+    print(f"סורק {total} חיפושים ({len(days)} תאריכים)…", flush=True)
+    for route in cfg["routes"]:
+        for cabin in cfg["cabins"]:
+            for day in days:
+                try:
+                    res = source.cheapest(route, cabin, day)
+                    ok += 1
+                except Exception as e:  # noqa: BLE001
+                    fail += 1
+                    print(f"  ✗ {route['name']} {cabin} {day}: {type(e).__name__}: {e}"[:200])
+                    res = None
+                if res:
+                    today_obs.append({"scan_date": today.isoformat(), "route": route["name"],
+                                      "cabin": cabin, "depart_date": day, **res})
+                if not args.demo:
+                    time.sleep(args.sleep * random.uniform(0.7, 1.3))
+    print(f"הצלחות: {ok}, כשלונות: {fail}, מחירים: {len(today_obs)}")
+
+    if not today_obs:
+        send_telegram("⚠️ סורק הטיסות לא הצליח להביא אף מחיר היום. "
+                      "ייתכן שגוגל שינה משהו — צריך לבדוק.")
+        return 1
+
+    # מציאות (לפני הוספת התצפיות של היום להיסטוריה)
+    deals = find_deals(cfg, today_obs, history, today)
+    alerted = load_json(ALERTED_FILE, {})
+    fresh = filter_new_alerts(deals, alerted, cfg, today)
+    routes_by_name = {r["name"]: r for r in cfg["routes"]}
+    if fresh:
+        send_telegram(format_alert(fresh, cfg, routes_by_name))
+    print(f"מציאות: {len(deals)} (חדשות: {len(fresh)})")
+
+    # שמירה
+    DATA.mkdir(exist_ok=True)
+    new_file = not OBS_FILE.exists()
+    with open(OBS_FILE, "a", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=OBS_FIELDS, extrasaction="ignore")
+        if new_file:
+            w.writeheader()
+        w.writerows(today_obs)
+
+    latest = load_json(LATEST_FILE, {})
+    for o in today_obs:
+        latest.setdefault(o["route"], {}).setdefault(o["cabin"], {})[o["depart_date"]] = {
+            "p": o["price"], "a": o["airline"], "s": o["stops"], "seen": o["scan_date"]}
+    for r in latest.values():  # מחיקת תאריכים שעברו
+        for c in r.values():
+            for d in [d for d in c if d < today.isoformat()]:
+                del c[d]
+    save_json(LATEST_FILE, latest)
+    save_json(ALERTED_FILE, alerted)
+    build_dashboard(cfg, latest, deals, datetime.now(timezone.utc).isoformat(timespec="minutes"))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

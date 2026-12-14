@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מחירי טיסות</title>
+<style>
+  :root{--bg:#f6f5f1;--card:#fff;--ink:#1d1d1b;--mute:#76746d;--line:#e6e3dc;
+        --good:#0f7b4f;--goodbg:#dcf2e6;--mid:#fff4d6;--bad:#f9e1dc;--accent:#1d4ed8}
+  @media (prefers-color-scheme:dark){:root{--bg:#141413;--card:#1f1f1d;--ink:#f2f0ea;--mute:#a19f98;
+        --line:#33322f;--good:#5fd39b;--goodbg:#173b2a;--mid:#3a3218;--bad:#3d211c;--accent:#7aa2ff}}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{padding:18px 16px 8px}
+  h1{font-size:21px;margin:0}
+  .sub{color:var(--mute);font-size:13px;margin-top:4px}
+  .wrap{padding:0 12px 40px;max-width:760px;margin:auto}
+  .tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 0;scrollbar-width:none}
+  .tab{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;
+       padding:8px 14px;font-size:14px;cursor:pointer}
+  .tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+  .card h2{font-size:16px;margin:0 0 10px}
+  .deal{border-top:1px solid var(--line);padding:10px 0}
+  .deal:first-of-type{border-top:0}
+  .deal b{font-size:15px}
+  .deal .r{color:var(--good);font-size:13px;margin-top:3px}
+  .meta{color:var(--mute);font-size:13px}
+  .stat{display:flex;gap:10px;flex-wrap:wrap}
+  .stat div{flex:1;min-width:120px;background:var(--bg);border-radius:10px;padding:10px}
+  .stat small{color:var(--mute);display:block;font-size:12px}
+  .stat span{font-size:18px;font-weight:600}
+  .month{margin-top:14px}
+  .month h3{font-size:14px;margin:0 0 6px;color:var(--mute);font-weight:600}
+  .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+  .dow{font-size:11px;color:var(--mute);text-align:center}
+  .day{border-radius:8px;min-height:48px;padding:4px 2px;text-align:center;font-size:11px;color:var(--mute);
+       background:transparent;text-decoration:none;display:block}
+  .day .n{display:block}
+  .day .p{display:block;font-size:12.5px;font-weight:600;color:var(--ink);margin-top:2px}
+  .day.has{background:var(--bg)}
+  .day.c1{background:var(--goodbg)} .day.c1 .p{color:var(--good)}
+  .day.c2{background:var(--mid)} .day.c3{background:var(--bad)}
+  .day.deal-day{outline:2px solid var(--good)}
+  .legend{display:flex;gap:12px;font-size:12px;color:var(--mute);margin-top:10px;flex-wrap:wrap}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-left:4px;vertical-align:-1px}
+  .empty{color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<header class="wrap" style="padding-top:18px">
+  <h1>✈️ מחירי טיסות</h1>
+  <div class="sub" id="upd"></div>
+</header>
+<div class="wrap">
+  <div class="tabs" id="routeTabs"></div>
+  <div class="tabs" id="cabinTabs" style="padding-top:0"></div>
+  <div class="card" id="cal"></div>
+  <div class="card" id="dealsCard"><h2>מציאות מהסריקה האחרונה</h2><div id="deals"></div></div>
+</div>
+<script>
+const D = /*__DATA__*/null;
+const MONTHS=["ינואר","פברואר","מרץ","אפריל","מאי","יוני","יולי","אוגוסט","ספטמבר","אוקטובר","נובמבר","דצמבר"];
+const DOW=["א׳","ב׳","ג׳","ד׳","ה׳","ו׳","ש׳"];
+let route=D.routes[0], cabin=D.cabins[0], showAll=false;
+const cur=D.currency==="USD"?"$":D.currency+" ";
+const fmt=p=>cur+Math.round(p).toLocaleString("en-US");
+const ddmm=s=>s.slice(8,10)+"/"+s.slice(5,7);
+const link=(r,c,d)=>D.links[r][c].replace("DATE",d);
+
+document.getElementById("upd").textContent="עודכן: "+new Date(D.updated).toLocaleString("he-IL",{dateStyle:"short",timeStyle:"short"});
+
+function renderDeals(){
+  const el=document.getElementById("deals");
+  if(!D.deals.length){el.innerHTML='<div class="empty">אין מציאות בסריקה האחרונה.</div>';return;}
+  const all=[...D.deals].sort((a,b)=>b.reasons.length-a.reasons.length||a.depart_date.localeCompare(b.depart_date));
+  const list=showAll?all:all.slice(0,5);
+  el.innerHTML=list.map(d=>`<div class="deal">
+    <a href="${link(d.route,d.cabin,d.depart_date)}" target="_blank" style="color:inherit;text-decoration:none">
+    <b>${d.route} · ${D.cabin_he[d.cabin]} · ${fmt(d.price)}</b>
+    <div class="meta">${ddmm(d.depart_date)} · ${d.airline} · ${d.stops?d.stops+" עצירות":"ישירה"}</div>
+    <div class="r">${d.reasons.join(" · ")}</div></a></div>`).join("")
+    +(all.length>5?`<button class="tab" style="margin-top:8px" onclick="showAll=!showAll;renderDeals()">${showAll?"הצג פחות":"הצג את כל "+all.length}</button>`:"");
+}
+function tabs(id,items,label,get,set){
+  const el=document.getElementById(id);
+  el.innerHTML=items.map(x=>`<button class="tab ${x===get()?"on":""}" data-v="${x}">${label(x)}</button>`).join("");
+  el.querySelectorAll("button").forEach(b=>b.onclick=()=>{set(b.dataset.v);render();});
+}
+function render(){
+  tabs("routeTabs",D.routes,x=>x,()=>route,v=>route=v);
+  tabs("cabinTabs",D.cabins,x=>D.cabin_he[x],()=>cabin,v=>cabin=v);
+  const data=(D.latest[route]||{})[cabin]||{};
+  const dates=Object.keys(data).sort();
+  const el=document.getElementById("cal");
+  if(!dates.length){el.innerHTML='<div class="empty">עדיין אין נתונים למסלול ולמחלקה האלה.</div>';return;}
+  const prices=dates.map(d=>data[d].p).sort((a,b)=>a-b);
+  const q=f=>prices[Math.min(prices.length-1,Math.floor(prices.length*f))];
+  const q1=q(.25),q3=q(.75);
+  const best=dates.reduce((a,d)=>data[d].p<data[a].p?d:a,dates[0]);
+  const dealSet=new Set(D.deals.filter(x=>x.route===route&&x.cabin===cabin).map(x=>x.depart_date));
+  let html=`<div class="stat">
+    <div><small>הכי זול</small><span>${fmt(data[best].p)}</span><div class="meta">${ddmm(best)} · ${data[best].a}</div></div>
+    <div><small>מחיר טיפוסי</small><span>${fmt(prices[Math.floor(prices.length/2)])}</span><div class="meta">חציון ${dates.length} תאריכים</div></div></div>`;
+  const months={};dates.forEach(d=>(months[d.slice(0,7)]=months[d.slice(0,7)]||[]).push(d));
+  for(const m of Object.keys(months)){
+    const [y,mo]=m.split("-").map(Number);
+    const first=new Date(y,mo-1,1).getDay(), days=new Date(y,mo,0).getDate();
+    let cells=DOW.map(x=>`<div class="dow">${x}</div>`).join("")+"<div></div>".repeat(first);
+    for(let i=1;i<=days;i++){
+      const ds=`${m}-${String(i).padStart(2,"0")}`, v=data[ds];
+      if(!v){cells+=`<div class="day"><span class="n">${i}</span></div>`;continue;}
+      const c=v.p<=q1?"c1":v.p>=q3?"c3":"c2";
+      cells+=`<a class="day has ${c} ${dealSet.has(ds)?"deal-day":""}" href="${link(route,cabin,ds)}" target="_blank"
+        title="${v.a} · ${v.s?v.s+' עצירות':'ישירה'}"><span class="n">${i}</span><span class="p">${fmt(v.p)}</span></a>`;
+    }
+    html+=`<div class="month"><h3>${MONTHS[mo-1]} ${y}</h3><div class="grid">${cells}</div></div>`;
+  }
+  html+=`<div class="legend"><span><i style="background:var(--goodbg)"></i>זול</span><span><i style="background:var(--mid)"></i>בינוני</span>
+    <span><i style="background:var(--bad)"></i>יקר</span><span><i style="outline:2px solid var(--good)"></i>מציאה</span><span>לחיצה על יום פותחת את גוגל טיסות</span></div>`;
+  el.innerHTML=html;
+}
+renderDeals();render();
+</script>
+</body>
+</html>
