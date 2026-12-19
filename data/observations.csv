@@ -5,3 +5,10 @@ scan_date,route,cabin,depart_date,price,currency,airline,stops,duration_min
 2026-12-14,טאיפיי ← בנגקוק,economy,2027-01-04,181,USD,Thai Lion Air,0,235
 2026-12-14,טאיפיי ← בנגקוק,business,2027-01-04,501,USD,Philippine Airlines,1,575
 2026-12-14,טאיפיי ← פורטלנד,economy,2027-01-04,1606,USD,Delta Air Lines,1,845
+2026-12-19,טאיפיי ← טוקיו,economy,2026-12-30,135,USD,Peach Aviation,0,195
+2026-12-19,טאיפיי ← טוקיו,premium_economy,2026-12-30,399,USD,STARLUX Airlines,0,180
+2026-12-19,טאיפיי ← אוסקה,premium_economy,2026-12-30,250,USD,AirAsia,0,160
+2026-12-19,טאיפיי ← בנגקוק,economy,2026-12-30,193,USD,Cathay Pacific,1,1275
+2026-12-19,טאיפיי ← בנגקוק,premium_economy,2026-12-30,343,USD,Thai AirAsia,0,230
+2026-12-19,טאיפיי ← בנגקוק,business,2026-12-30,576,USD,Cathay Pacific,1,515
+2026-12-19,טאיפיי ← פורטלנד,premium_economy,2026-12-30,1111,USD,Delta Air Lines,1,852

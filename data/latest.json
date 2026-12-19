@@ -6,6 +6,12 @@
     "a": "Jetstar Japan",
     "s": 0,
     "seen": "2026-12-14"
+   },
+   "2026-12-30": {
+    "p": 135,
+    "a": "Peach Aviation",
+    "s": 0,
+    "seen": "2026-12-19"
    }
   },
   "business": {
@@ -14,6 +20,14 @@
     "a": "Cathay Pacific",
     "s": 0,
     "seen": "2026-12-14"
+   }
+  },
+  "premium_economy": {
+   "2026-12-30": {
+    "p": 399,
+    "a": "STARLUX Airlines",
+    "s": 0,
+    "seen": "2026-12-19"
    }
   }
  },
@@ -25,6 +39,14 @@
     "s": 0,
     "seen": "2026-12-14"
    }
+  },
+  "premium_economy": {
+   "2026-12-30": {
+    "p": 250,
+    "a": "AirAsia",
+    "s": 0,
+    "seen": "2026-12-19"
+   }
   }
  },
  "טאיפיי ← בנגקוק": {
@@ -34,6 +56,12 @@
     "a": "Thai Lion Air",
     "s": 0,
     "seen": "2026-12-14"
+   },
+   "2026-12-30": {
+    "p": 193,
+    "a": "Cathay Pacific",
+    "s": 1,
+    "seen": "2026-12-19"
    }
   },
   "business": {
@@ -42,6 +70,20 @@
     "a": "Philippine Airlines",
     "s": 1,
     "seen": "2026-12-14"
+   },
+   "2026-12-30": {
+    "p": 576,
+    "a": "Cathay Pacific",
+    "s": 1,
+    "seen": "2026-12-19"
+   }
+  },
+  "premium_economy": {
+   "2026-12-30": {
+    "p": 343,
+    "a": "Thai AirAsia",
+    "s": 0,
+    "seen": "2026-12-19"
    }
   }
  },
@@ -52,6 +94,14 @@
     "a": "Delta Air Lines",
     "s": 1,
     "seen": "2026-12-14"
+   }
+  },
+  "premium_economy": {
+   "2026-12-30": {
+    "p": 1111,
+    "a": "Delta Air Lines",
+    "s": 1,
+    "seen": "2026-12-19"
    }
   }
  }
