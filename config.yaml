@@ -21,7 +21,11 @@ days_to: 150
 date_step: 15
 
 # תקרת ביטחון: מקסימום חיפושים בריצה אחת
-max_requests_per_run: 120
+# (כרגע 12 = ריצת בדיקה. אחרי שנרשמים לתוכנית בתשלום מעלים ל-120)
+max_requests_per_run: 12
+
+# כמה פעמים לנסות שוב חיפוש שגוגל חסם (כל ניסיון עולה קרדיטים)
+retries: 1
 
 # מחלקות לסריקה: economy / premium_economy / business / first
 cabins: [economy, premium_economy, business]

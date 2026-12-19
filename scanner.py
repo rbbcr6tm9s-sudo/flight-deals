@@ -112,7 +112,18 @@ class BeeClient:
         r = self.requests.get("https://app.scrapingbee.com/api/v1/", timeout=150, params={
             "api_key": self.key, "url": url, "custom_google": "true",
             "render_js": "false", "country_code": "us"})
+        self.last_text = r.text or ""
         return _BeeResponse(r, url)
+
+
+def describe_page(html: str) -> str:
+    """תיאור קצר של דף שלא הכיל תוצאות, כדי להבין למה נכשל."""
+    import re
+    low = html.lower()
+    title = re.search(r"<title>(.*?)</title>", html, re.S | re.I)
+    hints = [k for k in ("errorresponse", "consent", "unusual traffic", "captcha",
+                         "sorry", "no results", "unsupported") if k in low]
+    return f"len={len(html)} title={title.group(1).strip()[:60] if title else '-'} hints={hints}"
 
 
 class GoogleSource:
@@ -331,9 +342,21 @@ def main() -> int:
     today_obs, ok, fail, streak, aborted = [], 0, 0, 0, ""
     jobs = [(r, c, d) for d in days for r in cfg["routes"] for c in cfg["cabins"]][:cap]
     print(f"סורק {len(jobs)} חיפושים ({len(days)} תאריכים)…", flush=True)
+    retries = int(cfg.get("retries", 1))
     for route, cabin, day in jobs:
         try:
-            res = source.cheapest(route, cabin, day)
+            res = None
+            for attempt in range(retries + 1):
+                try:
+                    res = source.cheapest(route, cabin, day)
+                    break
+                except Exception as e:  # noqa: BLE001
+                    bee = getattr(getattr(getattr(source, "client", None), "client", None), "last_text", None)
+                    info = describe_page(bee) if bee is not None else ""
+                    print(f"  … ניסיון {attempt + 1} נכשל: {route['name']} {cabin} {day}: "
+                          f"{type(e).__name__} {info}"[:300], flush=True)
+                    if attempt == retries:
+                        raise
             ok, streak = ok + 1, 0
         except Exception as e:  # noqa: BLE001
             fail, streak = fail + 1, streak + 1
