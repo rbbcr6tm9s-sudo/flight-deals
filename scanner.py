@@ -28,9 +28,9 @@ import yaml
 
 ROOT = Path(__file__).parent
 DATA = ROOT / "data"
-OBS_FILE = DATA / "observations.csv"
-LATEST_FILE = DATA / "latest.json"
-ALERTED_FILE = DATA / "alerted.json"
+OBS_FILE = DATA / "observations_v2.csv"
+LATEST_FILE = DATA / "latest_v2.json"
+ALERTED_FILE = DATA / "alerted_v2.json"
 DASHBOARD = ROOT / "docs" / "index.html"
 
 CABIN_HE = {
@@ -185,15 +185,20 @@ class GoogleSource:
             sort_by=self.SortBy.CHEAPEST,
         )
         results = self.client.search(filters, top_n=1, currency=self.cfg["currency"])
+        preferred = {c.upper() for c in (self.cfg.get("preferred_airlines") or [])}
         best = None
         for r in results or []:
             r = r[0] if isinstance(r, tuple) else r
             if r.price is None:
                 continue
+            if preferred:
+                codes = {getattr(leg.airline, "name", str(leg.airline)) for leg in r.legs}
+                if not codes & preferred:
+                    continue
             if best is None or r.price < best.price:
                 best = r
         if best is None:
-            return None
+            return None  # אין טיסה של חברה מועדפת בתאריך הזה
         airlines = []
         for leg in best.legs:
             name = leg.airline.value if hasattr(leg.airline, "value") else str(leg.airline)
