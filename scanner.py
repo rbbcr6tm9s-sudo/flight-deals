@@ -126,6 +126,22 @@ def describe_page(html: str) -> str:
     return f"len={len(html)} title={title.group(1).strip()[:60] if title else '-'} hints={hints}"
 
 
+class BrightClient:
+    """שולח את הבקשות לגוגל דרך Bright Data (משלמים רק על הצלחות)."""
+
+    def __init__(self, key: str, zone: str):
+        import requests
+        self.key, self.zone, self.requests = key, zone, requests
+
+    def get(self, url, **_):
+        r = self.requests.post(
+            "https://ub.api.brightdata.com/request", timeout=150,
+            headers={"Authorization": f"Bearer {self.key}", "Content-Type": "application/json"},
+            json={"zone": self.zone, "url": url, "format": "raw"})
+        self.last_text = r.text or ""
+        return _BeeResponse(r, url)
+
+
 class GoogleSource:
     """שליפת המחיר הזול ביותר לתאריך מ-Google Flights (ספריית fli)."""
 
@@ -141,11 +157,16 @@ class GoogleSource:
         self.client = SearchFlights()
         self.cfg = cfg
         self.proxied = False
-        key = secret("SCRAPINGBEE_API_KEY")
-        if key:
-            import fli.search._tfs as tfs
+        import fli.search._tfs as tfs
+        bright, bee = secret("BRIGHTDATA_API_KEY"), secret("SCRAPINGBEE_API_KEY")
+        if bright:
+            tfs.PAGE_FETCH_ATTEMPTS = 1
+            self.client.client = BrightClient(bright, secret("BRIGHTDATA_ZONE") or "serp_api1")
+            self.proxied = True
+            print("משתמש ב-Bright Data")
+        elif bee:
             tfs.PAGE_FETCH_ATTEMPTS = 1  # כל ניסיון עולה קרדיטים — בלי ניסיונות חוזרים
-            self.client.client = BeeClient(key)
+            self.client.client = BeeClient(bee)
             self.proxied = True
             print("משתמש ב-ScrapingBee")
 
