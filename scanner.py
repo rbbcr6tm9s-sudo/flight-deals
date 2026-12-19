@@ -314,6 +314,24 @@ def format_alert(deals: list[dict], cfg: dict, routes_by_name: dict) -> str:
     return "\n".join(lines)
 
 
+def format_summary(obs: list[dict], ok: int, fail: int, n_deals: int, cfg: dict) -> str:
+    """סיכום יומי קצר: המחיר הזול ביותר בכל מסלול ומחלקה."""
+    lines = [f"📊 <b>סריקה יומית הסתיימה</b> · {len(obs)} מחירים · {n_deals} מציאות חדשות"]
+    for r in cfg["routes"]:
+        parts = []
+        for c in cfg["cabins"]:
+            rows = [o for o in obs if o["route"] == r["name"] and o["cabin"] == c]
+            if rows:
+                b = min(rows, key=lambda o: o["price"])
+                dt = datetime.strptime(b["depart_date"], "%Y-%m-%d").strftime("%d/%m")
+                parts.append(f"{CABIN_HE[c]} ${b['price']} ({dt})")
+        if parts:
+            lines.append(f"\n<b>{r['name']}</b>\n" + " · ".join(parts))
+    if fail:
+        lines.append(f"\n⚠️ {fail} חיפושים נכשלו")
+    return "\n".join(lines)
+
+
 # ---------------------------------------------------------------- dashboard
 def build_dashboard(cfg: dict, latest: dict, deals_today: list[dict], updated: str) -> None:
     template = (ROOT / "dashboard_template.html").read_text(encoding="utf-8")
@@ -405,10 +423,9 @@ def main() -> int:
     alerted = load_json(ALERTED_FILE, {})
     fresh = filter_new_alerts(deals, alerted, cfg, today)
     routes_by_name = {r["name"]: r for r in cfg["routes"]}
-    if first_run:
-        send_telegram(f"✅ סורק הטיסות עובד! בבדיקה הראשונה נמצאו {len(today_obs)} מחירים.")
-    elif fresh:
+    if fresh and not first_run:
         send_telegram(format_alert(fresh, cfg, routes_by_name))
+    send_telegram(format_summary(today_obs, ok, fail, len(fresh), cfg))
     print(f"מציאות: {len(deals)} (חדשות: {len(fresh)})")
 
     # שמירה
