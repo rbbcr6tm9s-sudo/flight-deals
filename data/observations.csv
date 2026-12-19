@@ -12,3 +12,142 @@ scan_date,route,cabin,depart_date,price,currency,airline,stops,duration_min
 2026-12-19,טאיפיי ← בנגקוק,premium_economy,2026-12-30,343,USD,Thai AirAsia,0,230
 2026-12-19,טאיפיי ← בנגקוק,business,2026-12-30,576,USD,Cathay Pacific,1,515
 2026-12-19,טאיפיי ← פורטלנד,premium_economy,2026-12-30,1111,USD,Delta Air Lines,1,852
+2026-12-19,טאיפיי ← טוקיו,economy,2026-12-27,100,USD,Tigerair Taiwan,0,170
+2026-12-19,טאיפיי ← טוקיו,premium_economy,2026-12-27,399,USD,STARLUX Airlines,0,180
+2026-12-19,טאיפיי ← טוקיו,business,2026-12-27,606,USD,Cathay Pacific,0,180
+2026-12-19,טאיפיי ← אוסקה,economy,2026-12-27,95,USD,Thai Lion Air,0,140
+2026-12-19,טאיפיי ← אוסקה,premium_economy,2026-12-27,250,USD,AirAsia,0,170
+2026-12-19,טאיפיי ← אוסקה,business,2026-12-27,673,USD,Cathay Pacific,0,150
+2026-12-19,טאיפיי ← בנגקוק,economy,2026-12-27,160,USD,Thai Lion Air,0,230
+2026-12-19,טאיפיי ← בנגקוק,premium_economy,2026-12-27,269,USD,Thai AirAsia,0,230
+2026-12-19,טאיפיי ← בנגקוק,business,2026-12-27,527,USD,Thai Airways,0,235
+2026-12-19,טאיפיי ← פורטלנד,economy,2026-12-27,520,USD,Japan Airlines + Alaska Airlines,2,1574
+2026-12-19,טאיפיי ← פורטלנד,premium_economy,2026-12-27,899,USD,Delta Air Lines,1,852
+2026-12-19,טאיפיי ← פורטלנד,business,2026-12-27,2572,USD,EVA Air + Air Canada,2,1416
+2026-12-19,טאיפיי ← טוקיו,economy,2027-01-08,182,USD,Tigerair Taiwan,0,180
+2026-12-19,טאיפיי ← טוקיו,premium_economy,2027-01-08,399,USD,STARLUX Airlines,0,180
+2026-12-19,טאיפיי ← טוקיו,business,2027-01-08,606,USD,Cathay Pacific,0,180
+2026-12-19,טאיפיי ← אוסקה,economy,2027-01-08,131,USD,Peach Aviation,0,150
+2026-12-19,טאיפיי ← אוסקה,premium_economy,2027-01-08,268,USD,AirAsia,0,170
+2026-12-19,טאיפיי ← אוסקה,business,2027-01-08,673,USD,Cathay Pacific,0,150
+2026-12-19,טאיפיי ← בנגקוק,economy,2027-01-08,129,USD,Thai Lion Air,0,235
+2026-12-19,טאיפיי ← בנגקוק,premium_economy,2027-01-08,232,USD,Thai AirAsia,0,230
+2026-12-19,טאיפיי ← בנגקוק,business,2027-01-08,501,USD,Philippine Airlines,1,815
+2026-12-19,טאיפיי ← פורטלנד,economy,2027-01-08,925,USD,Japan Airlines + American Airlines,2,3115
+2026-12-19,טאיפיי ← פורטלנד,premium_economy,2027-01-08,1713,USD,Delta Air Lines,1,845
+2026-12-19,טאיפיי ← פורטלנד,business,2027-01-08,2642,USD,United Airlines,1,925
+2026-12-19,טאיפיי ← טוקיו,economy,2027-01-20,203,USD,Hong Kong Express Airways,1,470
+2026-12-19,טאיפיי ← טוקיו,premium_economy,2027-01-20,577,USD,Shenzhen Airlines,1,1405
+2026-12-19,טאיפיי ← טוקיו,business,2027-01-20,691,USD,Philippine Airlines,1,580
+2026-12-19,טאיפיי ← אוסקה,economy,2027-01-20,203,USD,Hong Kong Express Airways,1,1090
+2026-12-19,טאיפיי ← אוסקה,business,2027-01-20,673,USD,Cathay Pacific,0,150
+2026-12-19,טאיפיי ← בנגקוק,economy,2027-01-20,142,USD,Thai Lion Air,0,240
+2026-12-19,טאיפיי ← בנגקוק,premium_economy,2027-01-20,232,USD,Thai AirAsia,0,230
+2026-12-19,טאיפיי ← בנגקוק,business,2027-01-20,501,USD,Philippine Airlines,1,575
+2026-12-19,טאיפיי ← פורטלנד,economy,2027-01-20,559,USD,Korean Air + Delta Air Lines,2,1327
+2026-12-19,טאיפיי ← פורטלנד,premium_economy,2027-01-20,1351,USD,EVA Air + United Airlines,2,1306
+2026-12-19,טאיפיי ← פורטלנד,business,2027-01-20,2546,USD,EVA Air + Air Canada,2,1364
+2026-12-19,טאיפיי ← טוקיו,economy,2027-02-01,144,USD,Scoot,0,180
+2026-12-19,טאיפיי ← טוקיו,premium_economy,2027-02-01,399,USD,STARLUX Airlines,0,180
+2026-12-19,טאיפיי ← טוקיו,business,2027-02-01,676,USD,China Airlines,0,185
+2026-12-19,טאיפיי ← אוסקה,economy,2027-02-01,145,USD,Jetstar Japan,0,150
+2026-12-19,טאיפיי ← אוסקה,premium_economy,2027-02-01,268,USD,AirAsia,0,170
+2026-12-19,טאיפיי ← אוסקה,business,2027-02-01,688,USD,China Airlines,0,150
+2026-12-19,טאיפיי ← בנגקוק,economy,2027-02-01,160,USD,Thai Lion Air,0,230
+2026-12-19,טאיפיי ← בנגקוק,premium_economy,2027-02-01,254,USD,Thai AirAsia,0,235
+2026-12-19,טאיפיי ← בנגקוק,business,2027-02-01,501,USD,Philippine Airlines,1,815
+2026-12-19,טאיפיי ← פורטלנד,economy,2027-02-01,547,USD,United Airlines,1,1027
+2026-12-19,טאיפיי ← פורטלנד,premium_economy,2027-02-01,1335,USD,Delta Air Lines,1,845
+2026-12-19,טאיפיי ← פורטלנד,business,2027-02-01,2542,USD,EVA Air + Air Canada,2,1414
+2026-12-19,טאיפיי ← טוקיו,economy,2027-02-13,123,USD,Peach Aviation,0,195
+2026-12-19,טאיפיי ← טוקיו,premium_economy,2027-02-13,399,USD,STARLUX Airlines,0,180
+2026-12-19,טאיפיי ← טוקיו,business,2027-02-13,606,USD,Cathay Pacific,0,180
+2026-12-19,טאיפיי ← אוסקה,economy,2027-02-13,107,USD,Jetstar Japan,0,150
+2026-12-19,טאיפיי ← אוסקה,premium_economy,2027-02-13,250,USD,AirAsia,0,170
+2026-12-19,טאיפיי ← אוסקה,business,2027-02-13,673,USD,Cathay Pacific,0,150
+2026-12-19,טאיפיי ← בנגקוק,economy,2027-02-13,95,USD,Thai Lion Air,0,235
+2026-12-19,טאיפיי ← בנגקוק,premium_economy,2027-02-13,232,USD,Thai AirAsia,0,235
+2026-12-19,טאיפיי ← בנגקוק,business,2027-02-13,501,USD,Philippine Airlines,1,575
+2026-12-19,טאיפיי ← פורטלנד,economy,2027-02-13,547,USD,United Airlines,1,1013
+2026-12-19,טאיפיי ← פורטלנד,premium_economy,2027-02-13,899,USD,Delta Air Lines,1,840
+2026-12-19,טאיפיי ← פורטלנד,business,2027-02-13,2572,USD,EVA Air + Air Canada,2,1414
+2026-12-19,טאיפיי ← טוקיו,premium_economy,2027-02-25,399,USD,STARLUX Airlines,0,180
+2026-12-19,טאיפיי ← טוקיו,business,2027-02-25,676,USD,China Airlines,0,185
+2026-12-19,טאיפיי ← אוסקה,premium_economy,2027-02-25,322,USD,AirAsia,0,170
+2026-12-19,טאיפיי ← אוסקה,business,2027-02-25,673,USD,Cathay Pacific,0,150
+2026-12-19,טאיפיי ← בנגקוק,economy,2027-02-25,129,USD,Thai Lion Air,0,235
+2026-12-19,טאיפיי ← בנגקוק,premium_economy,2027-02-25,254,USD,Thai AirAsia,0,235
+2026-12-19,טאיפיי ← בנגקוק,business,2027-02-25,501,USD,Philippine Airlines,1,575
+2026-12-19,טאיפיי ← פורטלנד,economy,2027-02-25,547,USD,United Airlines,1,1013
+2026-12-19,טאיפיי ← פורטלנד,premium_economy,2027-02-25,899,USD,Delta Air Lines,1,840
+2026-12-19,טאיפיי ← פורטלנד,business,2027-02-25,2542,USD,EVA Air + Air Canada,2,1414
+2026-12-19,טאיפיי ← טוקיו,economy,2027-03-09,132,USD,Scoot,0,180
+2026-12-19,טאיפיי ← טוקיו,premium_economy,2027-03-09,452,USD,STARLUX Airlines,0,190
+2026-12-19,טאיפיי ← טוקיו,business,2027-03-09,676,USD,China Airlines,0,185
+2026-12-19,טאיפיי ← אוסקה,economy,2027-03-09,131,USD,Peach Aviation,0,150
+2026-12-19,טאיפיי ← אוסקה,premium_economy,2027-03-09,250,USD,AirAsia,0,170
+2026-12-19,טאיפיי ← אוסקה,business,2027-03-09,673,USD,Cathay Pacific,0,150
+2026-12-19,טאיפיי ← בנגקוק,economy,2027-03-09,111,USD,Thai Lion Air,0,235
+2026-12-19,טאיפיי ← בנגקוק,premium_economy,2027-03-09,232,USD,Thai AirAsia,0,230
+2026-12-19,טאיפיי ← בנגקוק,business,2027-03-09,501,USD,Philippine Airlines,1,575
+2026-12-19,טאיפיי ← פורטלנד,economy,2027-03-09,547,USD,United Airlines,1,1002
+2026-12-19,טאיפיי ← פורטלנד,premium_economy,2027-03-09,899,USD,Delta Air Lines,1,835
+2026-12-19,טאיפיי ← פורטלנד,business,2027-03-09,2612,USD,United Airlines,1,1002
+2026-12-19,טאיפיי ← טוקיו,economy,2027-03-21,148,USD,Scoot,0,185
+2026-12-19,טאיפיי ← טוקיו,premium_economy,2027-03-21,596,USD,STARLUX Airlines,0,190
+2026-12-19,טאיפיי ← טוקיו,business,2027-03-21,676,USD,China Airlines,0,185
+2026-12-19,טאיפיי ← אוסקה,economy,2027-03-21,163,USD,Jetstar Japan,0,150
+2026-12-19,טאיפיי ← אוסקה,premium_economy,2027-03-21,268,USD,AirAsia,0,170
+2026-12-19,טאיפיי ← אוסקה,business,2027-03-21,688,USD,China Airlines,0,150
+2026-12-19,טאיפיי ← בנגקוק,economy,2027-03-21,142,USD,Thai Lion Air,0,230
+2026-12-19,טאיפיי ← בנגקוק,premium_economy,2027-03-21,232,USD,Thai AirAsia,0,230
+2026-12-19,טאיפיי ← בנגקוק,business,2027-03-21,501,USD,Philippine Airlines,1,575
+2026-12-19,טאיפיי ← פורטלנד,economy,2027-03-21,547,USD,United Airlines,1,1661
+2026-12-19,טאיפיי ← פורטלנד,premium_economy,2027-03-21,899,USD,Delta Air Lines,1,830
+2026-12-19,טאיפיי ← פורטלנד,business,2027-03-21,2642,USD,United Airlines,1,1020
+2026-12-19,טאיפיי ← טוקיו,economy,2027-04-02,260,USD,Tigerair Taiwan,0,190
+2026-12-19,טאיפיי ← טוקיו,premium_economy,2027-04-02,622,USD,Cathay Pacific,1,855
+2026-12-19,טאיפיי ← טוקיו,business,2027-04-02,684,USD,Cathay Pacific,0,195
+2026-12-19,טאיפיי ← אוסקה,economy,2027-04-02,281,USD,Philippine Airlines,1,595
+2026-12-19,טאיפיי ← אוסקה,premium_economy,2027-04-02,449,USD,AirAsia,0,170
+2026-12-19,טאיפיי ← אוסקה,business,2027-04-02,691,USD,Philippine Airlines,1,590
+2026-12-19,טאיפיי ← בנגקוק,economy,2027-04-02,191,USD,AirAsia Zest,1,495
+2026-12-19,טאיפיי ← בנגקוק,premium_economy,2027-04-02,244,USD,Thai AirAsia,0,230
+2026-12-19,טאיפיי ← בנגקוק,business,2027-04-02,501,USD,Philippine Airlines,1,615
+2026-12-19,טאיפיי ← פורטלנד,economy,2027-04-02,547,USD,United Airlines,1,1575
+2026-12-19,טאיפיי ← פורטלנד,premium_economy,2027-04-02,899,USD,Delta Air Lines,1,855
+2026-12-19,טאיפיי ← פורטלנד,business,2027-04-02,2642,USD,United Airlines,1,935
+2026-12-19,טאיפיי ← טוקיו,economy,2027-04-14,124,USD,Tigerair Taiwan,0,190
+2026-12-19,טאיפיי ← טוקיו,business,2027-04-14,606,USD,Cathay Pacific,0,195
+2026-12-19,טאיפיי ← אוסקה,premium_economy,2027-04-14,250,USD,AirAsia,0,170
+2026-12-19,טאיפיי ← אוסקה,business,2027-04-14,673,USD,Cathay Pacific,0,165
+2026-12-19,טאיפיי ← בנגקוק,economy,2027-04-14,174,USD,AirAsia Zest,1,495
+2026-12-19,טאיפיי ← בנגקוק,premium_economy,2027-04-14,269,USD,Thai AirAsia,0,230
+2026-12-19,טאיפיי ← בנגקוק,business,2027-04-14,501,USD,Philippine Airlines,1,615
+2026-12-19,טאיפיי ← פורטלנד,economy,2027-04-14,547,USD,United Airlines,1,953
+2026-12-19,טאיפיי ← פורטלנד,premium_economy,2027-04-14,899,USD,Delta Air Lines,1,846
+2026-12-19,טאיפיי ← פורטלנד,business,2027-04-14,2612,USD,United Airlines,1,953
+2026-12-19,טאיפיי ← טוקיו,economy,2027-04-26,124,USD,Tigerair Taiwan,0,190
+2026-12-19,טאיפיי ← טוקיו,premium_economy,2027-04-26,452,USD,STARLUX Airlines,0,205
+2026-12-19,טאיפיי ← טוקיו,business,2027-04-26,606,USD,Cathay Pacific,0,195
+2026-12-19,טאיפיי ← אוסקה,economy,2027-04-26,116,USD,Peach Aviation,0,165
+2026-12-19,טאיפיי ← אוסקה,premium_economy,2027-04-26,250,USD,AirAsia,0,170
+2026-12-19,טאיפיי ← אוסקה,business,2027-04-26,673,USD,Cathay Pacific,0,165
+2026-12-19,טאיפיי ← בנגקוק,economy,2027-04-26,111,USD,Thai Lion Air,0,230
+2026-12-19,טאיפיי ← בנגקוק,premium_economy,2027-04-26,232,USD,Thai AirAsia,0,230
+2026-12-19,טאיפיי ← בנגקוק,business,2027-04-26,501,USD,Philippine Airlines,1,615
+2026-12-19,טאיפיי ← פורטלנד,economy,2027-04-26,549,USD,Delta Air Lines,1,846
+2026-12-19,טאיפיי ← פורטלנד,premium_economy,2027-04-26,899,USD,Delta Air Lines,1,846
+2026-12-19,טאיפיי ← פורטלנד,business,2027-04-26,2612,USD,United Airlines,1,953
+2026-12-19,טאיפיי ← טוקיו,economy,2027-05-08,159,USD,Peach Aviation,0,210
+2026-12-19,טאיפיי ← טוקיו,premium_economy,2027-05-08,452,USD,STARLUX Airlines,0,205
+2026-12-19,טאיפיי ← טוקיו,business,2027-05-08,606,USD,Cathay Pacific,0,195
+2026-12-19,טאיפיי ← אוסקה,economy,2027-05-08,116,USD,Peach Aviation,0,165
+2026-12-19,טאיפיי ← אוסקה,premium_economy,2027-05-08,250,USD,AirAsia,0,170
+2026-12-19,טאיפיי ← אוסקה,business,2027-05-08,673,USD,Cathay Pacific,0,165
+2026-12-19,טאיפיי ← בנגקוק,economy,2027-05-08,89,USD,Thai AirAsia,0,230
+2026-12-19,טאיפיי ← בנגקוק,premium_economy,2027-05-08,232,USD,Thai AirAsia,0,230
+2026-12-19,טאיפיי ← בנגקוק,business,2027-05-08,501,USD,Philippine Airlines,1,615
+2026-12-19,טאיפיי ← פורטלנד,economy,2027-05-08,549,USD,Delta Air Lines,1,846
+2026-12-19,טאיפיי ← פורטלנד,premium_economy,2027-05-08,1207,USD,Cathay Pacific + Alaska Airlines,2,1222
+2026-12-19,טאיפיי ← פורטלנד,business,2027-05-08,2642,USD,United Airlines,1,952
