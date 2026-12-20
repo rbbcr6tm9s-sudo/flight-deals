@@ -1,0 +1,19 @@
+scan_date,route,cabin,depart_date,price,currency,airline,stops,duration_min
+2026-12-20,טאיפיי ← טוקיו,economy,2026-12-29,246,USD,STARLUX Airlines,0,180
+2026-12-20,טאיפיי ← טוקיו,premium_economy,2026-12-29,399,USD,STARLUX Airlines,0,180
+2026-12-20,טאיפיי ← טוקיו,business,2026-12-29,672,USD,Japan Airlines,0,170
+2026-12-20,טאיפיי ← אוסקה,economy,2026-12-29,263,USD,China Airlines,0,150
+2026-12-20,טאיפיי ← אוסקה,premium_economy,2026-12-29,390,USD,STARLUX Airlines,0,150
+2026-12-20,טאיפיי ← אוסקה,business,2026-12-29,688,USD,China Airlines,0,150
+2026-12-20,טאיפיי ← בנגקוק,economy,2026-12-29,306,USD,Thai Airways,0,235
+2026-12-20,טאיפיי ← בנגקוק,premium_economy,2026-12-29,543,USD,EVA Air,0,245
+2026-12-20,טאיפיי ← בנגקוק,business,2026-12-29,527,USD,Thai Airways,0,235
+2026-12-20,טאיפיי ← הונג קונג,economy,2026-12-29,150,USD,STARLUX Airlines,0,125
+2026-12-20,טאיפיי ← הונג קונג,premium_economy,2026-12-29,257,USD,STARLUX Airlines,0,125
+2026-12-20,טאיפיי ← הונג קונג,business,2026-12-29,432,USD,EVA Air,0,115
+2026-12-20,טאיפיי ← מקאו,economy,2026-12-29,183,USD,EVA Air,0,115
+2026-12-20,טאיפיי ← מקאו,premium_economy,2026-12-29,1111,USD,China Airlines + China Southern Airlines,2,950
+2026-12-20,טאיפיי ← מקאו,business,2026-12-29,845,USD,EVA Air,0,115
+2026-12-20,טאיפיי ← פורטלנד,economy,2026-12-29,960,USD,Japan Airlines + Alaska Airlines,2,1236
+2026-12-20,טאיפיי ← פורטלנד,premium_economy,2026-12-29,1349,USD,China Airlines + Japan Airlines + Alaska Airlines,2,1009
+2026-12-20,טאיפיי ← פורטלנד,business,2026-12-29,2713,USD,China Airlines + Air Canada,2,1371

@@ -1,0 +1,158 @@
+{
+ "טאיפיי ← טוקיו": {
+  "economy": {
+   "2026-12-29": {
+    "p": 246,
+    "a": "STARLUX Airlines",
+    "s": 0,
+    "seen": "2026-12-20"
+   }
+  },
+  "premium_economy": {
+   "2026-12-29": {
+    "p": 399,
+    "a": "STARLUX Airlines",
+    "s": 0,
+    "seen": "2026-12-20"
+   }
+  },
+  "business": {
+   "2026-12-29": {
+    "p": 672,
+    "a": "Japan Airlines",
+    "s": 0,
+    "seen": "2026-12-20"
+   }
+  }
+ },
+ "טאיפיי ← אוסקה": {
+  "economy": {
+   "2026-12-29": {
+    "p": 263,
+    "a": "China Airlines",
+    "s": 0,
+    "seen": "2026-12-20"
+   }
+  },
+  "premium_economy": {
+   "2026-12-29": {
+    "p": 390,
+    "a": "STARLUX Airlines",
+    "s": 0,
+    "seen": "2026-12-20"
+   }
+  },
+  "business": {
+   "2026-12-29": {
+    "p": 688,
+    "a": "China Airlines",
+    "s": 0,
+    "seen": "2026-12-20"
+   }
+  }
+ },
+ "טאיפיי ← בנגקוק": {
+  "economy": {
+   "2026-12-29": {
+    "p": 306,
+    "a": "Thai Airways",
+    "s": 0,
+    "seen": "2026-12-20"
+   }
+  },
+  "premium_economy": {
+   "2026-12-29": {
+    "p": 543,
+    "a": "EVA Air",
+    "s": 0,
+    "seen": "2026-12-20"
+   }
+  },
+  "business": {
+   "2026-12-29": {
+    "p": 527,
+    "a": "Thai Airways",
+    "s": 0,
+    "seen": "2026-12-20"
+   }
+  }
+ },
+ "טאיפיי ← הונג קונג": {
+  "economy": {
+   "2026-12-29": {
+    "p": 150,
+    "a": "STARLUX Airlines",
+    "s": 0,
+    "seen": "2026-12-20"
+   }
+  },
+  "premium_economy": {
+   "2026-12-29": {
+    "p": 257,
+    "a": "STARLUX Airlines",
+    "s": 0,
+    "seen": "2026-12-20"
+   }
+  },
+  "business": {
+   "2026-12-29": {
+    "p": 432,
+    "a": "EVA Air",
+    "s": 0,
+    "seen": "2026-12-20"
+   }
+  }
+ },
+ "טאיפיי ← מקאו": {
+  "economy": {
+   "2026-12-29": {
+    "p": 183,
+    "a": "EVA Air",
+    "s": 0,
+    "seen": "2026-12-20"
+   }
+  },
+  "premium_economy": {
+   "2026-12-29": {
+    "p": 1111,
+    "a": "China Airlines + China Southern Airlines",
+    "s": 2,
+    "seen": "2026-12-20"
+   }
+  },
+  "business": {
+   "2026-12-29": {
+    "p": 845,
+    "a": "EVA Air",
+    "s": 0,
+    "seen": "2026-12-20"
+   }
+  }
+ },
+ "טאיפיי ← פורטלנד": {
+  "economy": {
+   "2026-12-29": {
+    "p": 960,
+    "a": "Japan Airlines + Alaska Airlines",
+    "s": 2,
+    "seen": "2026-12-20"
+   }
+  },
+  "premium_economy": {
+   "2026-12-29": {
+    "p": 1349,
+    "a": "China Airlines + Japan Airlines + Alaska Airlines",
+    "s": 2,
+    "seen": "2026-12-20"
+   }
+  },
+  "business": {
+   "2026-12-29": {
+    "p": 2713,
+    "a": "China Airlines + Air Canada",
+    "s": 2,
+    "seen": "2026-12-20"
+   }
+  }
+ }
+}
