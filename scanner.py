@@ -60,6 +60,11 @@ def save_json(path: Path, obj) -> None:
     path.write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+def route_cabins(route: dict, cfg: dict) -> list[str]:
+    """מחלקות לבדיקה במסלול: הגדרה של המסלול עצמו, ואם אין — ברירת המחדל."""
+    return route.get("cabins") or cfg["cabins"]
+
+
 def dates_for_today(cfg: dict, today: date) -> list[str]:
     """תאריך אחד מכל date_step ימים, עם הזזה יומית כדי לכסות את כל הטווח."""
     step = max(1, int(cfg["date_step"]))
@@ -334,7 +339,7 @@ def format_summary(obs: list[dict], ok: int, fail: int, n_deals: int, cfg: dict)
     lines = [f"📊 <b>סריקה יומית הסתיימה</b> · {len(obs)} מחירים · {n_deals} מציאות חדשות"]
     for r in cfg["routes"]:
         block = []
-        for c in cfg["cabins"]:
+        for c in route_cabins(r, cfg):
             rows = [o for o in obs if o["route"] == r["name"] and o["cabin"] == c]
             if not rows:
                 continue
@@ -360,7 +365,7 @@ def build_dashboard(cfg: dict, latest: dict, deals_today: list[dict], updated: s
         "cabins": cfg["cabins"],
         "cabin_he": CABIN_HE,
         "routes": [r["name"] for r in cfg["routes"]],
-        "links": {r["name"]: {c: google_link(r, c, "DATE", cfg) for c in cfg["cabins"]}
+        "links": {r["name"]: {c: google_link(r, c, "DATE", cfg) for c in route_cabins(r, cfg)}
                   for r in cfg["routes"]},
         "latest": latest,
         "deals": [{k: d[k] for k in ("route", "cabin", "depart_date", "price",
@@ -398,7 +403,7 @@ def main() -> int:
             history = list(csv.DictReader(f))
 
     today_obs, ok, fail, streak, aborted = [], 0, 0, 0, ""
-    jobs = [(r, c, d) for d in days for r in cfg["routes"] for c in cfg["cabins"]][:cap]
+    jobs = [(r, c, d) for d in days for r in cfg["routes"] for c in route_cabins(r, cfg)][:cap]
     print(f"סורק {len(jobs)} חיפושים ({len(days)} תאריכים)…", flush=True)
     retries = int(cfg.get("retries", 1))
     for route, cabin, day in jobs:
