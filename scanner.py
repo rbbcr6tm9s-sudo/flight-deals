@@ -297,7 +297,16 @@ def send_telegram(text: str) -> None:
         print("[telegram לא מוגדר — ההודעה מודפסת במקום]\n" + text)
         return
     import requests
-    for chunk in [text[i:i + 3800] for i in range(0, len(text), 3800)]:
+    chunks, cur = [], ""
+    for part in text.split("\n\n"):
+        if cur and len(cur) + len(part) + 2 > 3800:
+            chunks.append(cur)
+            cur = part
+        else:
+            cur = f"{cur}\n\n{part}" if cur else part
+    if cur:
+        chunks.append(cur)
+    for chunk in chunks:
         r = requests.post(f"https://api.telegram.org/bot{token}/sendMessage",
                           data={"chat_id": chat, "text": chunk, "parse_mode": "HTML",
                                 "disable_web_page_preview": "true"}, timeout=30)
@@ -320,18 +329,23 @@ def format_alert(deals: list[dict], cfg: dict, routes_by_name: dict) -> str:
 
 
 def format_summary(obs: list[dict], ok: int, fail: int, n_deals: int, cfg: dict) -> str:
-    """סיכום יומי קצר: המחיר הזול ביותר בכל מסלול ומחלקה."""
+    """סיכום יומי: הטיסה הזולה ביותר בכל מסלול ומחלקה, עם חברה וקישור."""
+    routes_by_name = {r["name"]: r for r in cfg["routes"]}
     lines = [f"📊 <b>סריקה יומית הסתיימה</b> · {len(obs)} מחירים · {n_deals} מציאות חדשות"]
     for r in cfg["routes"]:
-        parts = []
+        block = []
         for c in cfg["cabins"]:
             rows = [o for o in obs if o["route"] == r["name"] and o["cabin"] == c]
-            if rows:
-                b = min(rows, key=lambda o: o["price"])
-                dt = datetime.strptime(b["depart_date"], "%Y-%m-%d").strftime("%d/%m")
-                parts.append(f"{CABIN_HE[c]} ${b['price']} ({dt})")
-        if parts:
-            lines.append(f"\n<b>{r['name']}</b>\n" + " · ".join(parts))
+            if not rows:
+                continue
+            b = min(rows, key=lambda o: o["price"])
+            dt = datetime.strptime(b["depart_date"], "%Y-%m-%d").strftime("%d/%m")
+            stops = "ישירה" if int(b["stops"] or 0) == 0 else f"{b['stops']} עצירות"
+            link = google_link(routes_by_name[r["name"]], c, b["depart_date"], cfg)
+            block.append(f"• {CABIN_HE[c]} <b>${b['price']}</b> · {dt} · {b['airline']} · {stops} · "
+                         f"<a href=\"{link}\">גוגל טיסות</a>")
+        if block:
+            lines.append(f"\n<b>{r['name']}</b>\n" + "\n".join(block))
     if fail:
         lines.append(f"\n⚠️ {fail} חיפושים נכשלו")
     return "\n".join(lines)
@@ -428,7 +442,7 @@ def main() -> int:
     alerted = load_json(ALERTED_FILE, {})
     fresh = filter_new_alerts(deals, alerted, cfg, today)
     routes_by_name = {r["name"]: r for r in cfg["routes"]}
-    if fresh and not first_run:
+    if fresh:
         send_telegram(format_alert(fresh, cfg, routes_by_name))
     send_telegram(format_summary(today_obs, ok, fail, len(fresh), cfg))
     print(f"מציאות: {len(deals)} (חדשות: {len(fresh)})")
