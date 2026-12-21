@@ -397,6 +397,13 @@ def main() -> int:
         days = days[: args.limit]
     cap = int(cfg.get("max_requests_per_run", 10**6))
 
+    # סריקת גיבוי מתוזמנת: אם כבר נסרק היום — לא לסרוק שוב
+    if os.getenv("GITHUB_EVENT_NAME") == "schedule" and OBS_FILE.exists():
+        with open(OBS_FILE, encoding="utf-8") as f:
+            if any(row.get("scan_date") == today.isoformat() for row in csv.DictReader(f)):
+                print("כבר נסרק היום — מדלג")
+                return 0
+
     history = []
     if OBS_FILE.exists():
         with open(OBS_FILE, encoding="utf-8") as f:
