@@ -2,7 +2,8 @@ name: flight-scan
 
 on:
   schedule:
-    - cron: "17 1 * * *"
+    - cron: "17 0 * * *"    # 08:17 שעון טאיפיי
+    - cron: "47 2 * * *"    # 10:47 — גיבוי, אם הראשונה לא רצה
   workflow_dispatch:
 
 permissions:
