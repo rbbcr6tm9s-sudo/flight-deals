@@ -915,3 +915,152 @@ scan_date,route,cabin,depart_date,price,currency,airline,stops,duration_min
 2026-12-25,טאיפיי ← פורטלנד,economy,2027-05-08,558,USD,Korean Air + Delta Air Lines,2,1094
 2026-12-25,טאיפיי ← פורטלנד,premium_economy,2027-05-08,910,USD,Korean Air + Delta Air Lines,2,1094
 2026-12-25,טאיפיי ← פורטלנד,business,2027-05-08,2651,USD,United Airlines,1,952
+2026-12-26,טאיפיי ← טוקיו,economy,2027-01-10,253,USD,China Airlines,0,185
+2026-12-26,טאיפיי ← טוקיו,premium_economy,2027-01-10,458,USD,STARLUX Airlines,0,180
+2026-12-26,טאיפיי ← טוקיו,business,2027-01-10,739,USD,China Airlines,0,185
+2026-12-26,טאיפיי ← אוסקה,premium_economy,2027-01-10,571,USD,STARLUX Airlines,0,150
+2026-12-26,טאיפיי ← אוסקה,business,2027-01-10,752,USD,China Airlines,0,150
+2026-12-26,טאיפיי ← בנגקוק,economy,2027-01-10,195,USD,China Airlines,0,245
+2026-12-26,טאיפיי ← בנגקוק,premium_economy,2027-01-10,413,USD,STARLUX Airlines,0,245
+2026-12-26,טאיפיי ← בנגקוק,business,2027-01-10,529,USD,Thai Airways,0,235
+2026-12-26,טאיפיי ← סיאול,economy,2027-01-10,333,USD,Korean Air,0,155
+2026-12-26,טאיפיי ← סיאול,premium_economy,2027-01-10,1016,USD,EVA Air + Shandong Airlines,2,1145
+2026-12-26,טאיפיי ← סיאול,business,2027-01-10,465,USD,Korean Air,0,155
+2026-12-26,טאיפיי ← וייטנאם,economy,2027-01-10,129,USD,Vietnam Airlines,0,220
+2026-12-26,טאיפיי ← וייטנאם,premium_economy,2027-01-10,390,USD,China Airlines,0,220
+2026-12-26,טאיפיי ← וייטנאם,business,2027-01-10,331,USD,Vietnam Airlines,0,220
+2026-12-26,טאיפיי ← הונג קונג,economy,2027-01-10,151,USD,China Airlines,0,120
+2026-12-26,טאיפיי ← הונג קונג,business,2027-01-10,497,USD,STARLUX Airlines,0,130
+2026-12-26,טאיפיי ← מקאו,economy,2027-01-10,155,USD,STARLUX Airlines,0,120
+2026-12-26,טאיפיי ← מקאו,business,2027-01-10,552,USD,STARLUX Airlines,0,120
+2026-12-26,טאיפיי ← גואם,economy,2027-01-10,580,USD,Korean Air,1,715
+2026-12-26,טאיפיי ← גואם,business,2027-01-10,933,USD,Korean Air,1,635
+2026-12-26,טאיפיי ← פלאו,economy,2027-01-10,886,USD,China Airlines + Philippine Airlines,1,585
+2026-12-26,טאיפיי ← פלאו,business,2027-01-10,1395,USD,China Airlines + Philippine Airlines,1,1015
+2026-12-26,טאיפיי ← פורטלנד,economy,2027-01-10,920,USD,Japan Airlines + Alaska Airlines,2,1135
+2026-12-26,טאיפיי ← פורטלנד,premium_economy,2027-01-10,2362,USD,China Airlines + Japan Airlines + Alaska Airlines,2,1020
+2026-12-26,טאיפיי ← פורטלנד,business,2027-01-10,2650,USD,United Airlines,1,1027
+2026-12-26,טאיפיי ← טוקיו,premium_economy,2027-02-03,598,USD,STARLUX Airlines,0,180
+2026-12-26,טאיפיי ← טוקיו,business,2027-02-03,830,USD,Korean Air,1,320
+2026-12-26,טאיפיי ← אוסקה,economy,2027-02-03,314,USD,STARLUX Airlines,0,150
+2026-12-26,טאיפיי ← אוסקה,premium_economy,2027-02-03,779,USD,STARLUX Airlines,0,150
+2026-12-26,טאיפיי ← אוסקה,business,2027-02-03,806,USD,EVA Air,0,145
+2026-12-26,טאיפיי ← בנגקוק,economy,2027-02-03,428,USD,Thai Airways,0,235
+2026-12-26,טאיפיי ← בנגקוק,premium_economy,2027-02-03,617,USD,STARLUX Airlines,0,245
+2026-12-26,טאיפיי ← בנגקוק,business,2027-02-03,758,USD,EVA Air,0,235
+2026-12-26,טאיפיי ← סיאול,economy,2027-02-03,228,USD,EVA Air,0,150
+2026-12-26,טאיפיי ← סיאול,premium_economy,2027-02-03,1248,USD,EVA Air + Shandong Airlines,2,1145
+2026-12-26,טאיפיי ← סיאול,business,2027-02-03,524,USD,Korean Air,0,145
+2026-12-26,טאיפיי ← וייטנאם,economy,2027-02-03,309,USD,EVA Air,0,205
+2026-12-26,טאיפיי ← וייטנאם,premium_economy,2027-02-03,538,USD,China Airlines,0,210
+2026-12-26,טאיפיי ← וייטנאם,business,2027-02-03,642,USD,China Airlines,0,220
+2026-12-26,טאיפיי ← הונג קונג,economy,2027-02-03,158,USD,EVA Air,0,120
+2026-12-26,טאיפיי ← הונג קונג,business,2027-02-03,497,USD,STARLUX Airlines,0,130
+2026-12-26,טאיפיי ← מקאו,economy,2027-02-03,221,USD,STARLUX Airlines,0,120
+2026-12-26,טאיפיי ← מקאו,business,2027-02-03,552,USD,STARLUX Airlines,0,110
+2026-12-26,טאיפיי ← גואם,economy,2027-02-03,450,USD,Korean Air + Jin Air,1,725
+2026-12-26,טאיפיי ← גואם,business,2027-02-03,899,USD,United Airlines,0,235
+2026-12-26,טאיפיי ← פלאו,economy,2027-02-03,486,USD,China Airlines,0,225
+2026-12-26,טאיפיי ← פלאו,business,2027-02-03,1072,USD,China Airlines,0,225
+2026-12-26,טאיפיי ← פורטלנד,economy,2027-02-03,548,USD,United Airlines,1,1027
+2026-12-26,טאיפיי ← פורטלנד,premium_economy,2027-02-03,1349,USD,EVA Air + United Airlines,2,1248
+2026-12-26,טאיפיי ← פורטלנד,business,2027-02-03,2549,USD,EVA Air + Air Canada,2,1414
+2026-12-26,טאיפיי ← טוקיו,economy,2027-02-27,295,USD,Japan Airlines,0,185
+2026-12-26,טאיפיי ← טוקיו,premium_economy,2027-02-27,598,USD,STARLUX Airlines,0,190
+2026-12-26,טאיפיי ← טוקיו,business,2027-02-27,739,USD,China Airlines,0,185
+2026-12-26,טאיפיי ← אוסקה,economy,2027-02-27,346,USD,China Airlines,0,150
+2026-12-26,טאיפיי ← אוסקה,premium_economy,2027-02-27,571,USD,STARLUX Airlines,0,150
+2026-12-26,טאיפיי ← אוסקה,business,2027-02-27,752,USD,China Airlines,0,150
+2026-12-26,טאיפיי ← בנגקוק,economy,2027-02-27,182,USD,Thai Airways,0,235
+2026-12-26,טאיפיי ← בנגקוק,premium_economy,2027-02-27,413,USD,STARLUX Airlines,0,245
+2026-12-26,טאיפיי ← בנגקוק,business,2027-02-27,529,USD,Thai Airways,0,235
+2026-12-26,טאיפיי ← סיאול,economy,2027-02-27,191,USD,China Airlines,0,155
+2026-12-26,טאיפיי ← סיאול,premium_economy,2027-02-27,1187,USD,EVA Air + Shandong Airlines,2,1145
+2026-12-26,טאיפיי ← סיאול,business,2027-02-27,465,USD,Korean Air,0,145
+2026-12-26,טאיפיי ← וייטנאם,economy,2027-02-27,134,USD,Vietnam Airlines,0,195
+2026-12-26,טאיפיי ← וייטנאם,premium_economy,2027-02-27,390,USD,China Airlines,0,210
+2026-12-26,טאיפיי ← וייטנאם,business,2027-02-27,315,USD,Vietnam Airlines,0,220
+2026-12-26,טאיפיי ← הונג קונג,economy,2027-02-27,151,USD,China Airlines,0,125
+2026-12-26,טאיפיי ← הונג קונג,business,2027-02-27,497,USD,STARLUX Airlines,0,130
+2026-12-26,טאיפיי ← מקאו,economy,2027-02-27,160,USD,EVA Air,0,115
+2026-12-26,טאיפיי ← מקאו,business,2027-02-27,552,USD,STARLUX Airlines,0,120
+2026-12-26,טאיפיי ← גואם,economy,2027-02-27,411,USD,Korean Air,1,635
+2026-12-26,טאיפיי ← גואם,business,2027-02-27,800,USD,United Airlines,0,235
+2026-12-26,טאיפיי ← פלאו,economy,2027-02-27,743,USD,China Airlines,0,225
+2026-12-26,טאיפיי ← פלאו,business,2027-02-27,1068,USD,China Airlines,0,225
+2026-12-26,טאיפיי ← פורטלנד,economy,2027-02-27,548,USD,United Airlines,1,1013
+2026-12-26,טאיפיי ← פורטלנד,premium_economy,2027-02-27,1492,USD,China Airlines + Japan Airlines + Alaska Airlines,2,1004
+2026-12-26,טאיפיי ← פורטלנד,business,2027-02-27,2584,USD,Japan Airlines + Air Canada,2,1199
+2026-12-26,טאיפיי ← טוקיו,economy,2027-03-23,303,USD,China Airlines,0,185
+2026-12-26,טאיפיי ← טוקיו,premium_economy,2027-03-23,496,USD,STARLUX Airlines,0,190
+2026-12-26,טאיפיי ← טוקיו,business,2027-03-23,739,USD,China Airlines,0,185
+2026-12-26,טאיפיי ← אוסקה,economy,2027-03-23,297,USD,STARLUX Airlines,0,150
+2026-12-26,טאיפיי ← אוסקה,premium_economy,2027-03-23,467,USD,STARLUX Airlines,0,150
+2026-12-26,טאיפיי ← אוסקה,business,2027-03-23,752,USD,China Airlines,0,150
+2026-12-26,טאיפיי ← בנגקוק,economy,2027-03-23,182,USD,Thai Airways,0,235
+2026-12-26,טאיפיי ← בנגקוק,premium_economy,2027-03-23,413,USD,STARLUX Airlines,0,250
+2026-12-26,טאיפיי ← בנגקוק,business,2027-03-23,529,USD,Thai Airways,0,235
+2026-12-26,טאיפיי ← סיאול,economy,2027-03-23,186,USD,Korean Air,0,145
+2026-12-26,טאיפיי ← סיאול,premium_economy,2027-03-23,1344,USD,China Airlines + China Southern Airlines,2,730
+2026-12-26,טאיפיי ← סיאול,business,2027-03-23,465,USD,Korean Air,0,145
+2026-12-26,טאיפיי ← וייטנאם,economy,2027-03-23,167,USD,Vietnam Airlines,0,195
+2026-12-26,טאיפיי ← וייטנאם,premium_economy,2027-03-23,478,USD,STARLUX Airlines,0,230
+2026-12-26,טאיפיי ← וייטנאם,business,2027-03-23,315,USD,Vietnam Airlines,0,220
+2026-12-26,טאיפיי ← הונג קונג,economy,2027-03-23,151,USD,China Airlines,0,120
+2026-12-26,טאיפיי ← הונג קונג,business,2027-03-23,497,USD,STARLUX Airlines,0,130
+2026-12-26,טאיפיי ← מקאו,economy,2027-03-23,152,USD,EVA Air,0,115
+2026-12-26,טאיפיי ← מקאו,business,2027-03-23,552,USD,STARLUX Airlines,0,110
+2026-12-26,טאיפיי ← גואם,economy,2027-03-23,411,USD,Korean Air,1,635
+2026-12-26,טאיפיי ← גואם,business,2027-03-23,933,USD,Korean Air,1,635
+2026-12-26,טאיפיי ← פלאו,economy,2027-03-23,773,USD,China Airlines + Philippine Airlines,1,2025
+2026-12-26,טאיפיי ← פלאו,business,2027-03-23,1556,USD,Jetstar Japan + United Airlines,2,1055
+2026-12-26,טאיפיי ← פורטלנד,economy,2027-03-23,548,USD,United Airlines,1,921
+2026-12-26,טאיפיי ← פורטלנד,premium_economy,2027-03-23,1161,USD,United Airlines,1,1002
+2026-12-26,טאיפיי ← פורטלנד,business,2027-03-23,2620,USD,United Airlines,1,1002
+2026-12-26,טאיפיי ← טוקיו,economy,2027-04-16,296,USD,All Nippon Airways,0,180
+2026-12-26,טאיפיי ← טוקיו,premium_economy,2027-04-16,496,USD,STARLUX Airlines,0,205
+2026-12-26,טאיפיי ← טוקיו,business,2027-04-16,739,USD,China Airlines,0,205
+2026-12-26,טאיפיי ← אוסקה,economy,2027-04-16,306,USD,China Airlines,0,165
+2026-12-26,טאיפיי ← אוסקה,premium_economy,2027-04-16,467,USD,STARLUX Airlines,0,165
+2026-12-26,טאיפיי ← אוסקה,business,2027-04-16,752,USD,China Airlines,0,165
+2026-12-26,טאיפיי ← בנגקוק,economy,2027-04-16,194,USD,Thai Airways,0,225
+2026-12-26,טאיפיי ← בנגקוק,premium_economy,2027-04-16,413,USD,STARLUX Airlines,0,240
+2026-12-26,טאיפיי ← בנגקוק,business,2027-04-16,529,USD,Thai Airways,0,225
+2026-12-26,טאיפיי ← סיאול,economy,2027-04-16,189,USD,Korean Air,0,160
+2026-12-26,טאיפיי ← סיאול,premium_economy,2027-04-16,1475,USD,EVA Air + China Southern Airlines,2,1230
+2026-12-26,טאיפיי ← סיאול,business,2027-04-16,465,USD,Korean Air,0,150
+2026-12-26,טאיפיי ← וייטנאם,economy,2027-04-16,145,USD,Vietnam Airlines,0,215
+2026-12-26,טאיפיי ← וייטנאם,premium_economy,2027-04-16,481,USD,China Airlines,0,205
+2026-12-26,טאיפיי ← וייטנאם,business,2027-04-16,315,USD,Vietnam Airlines,0,215
+2026-12-26,טאיפיי ← הונג קונג,economy,2027-04-16,155,USD,China Airlines,0,115
+2026-12-26,טאיפיי ← מקאו,economy,2027-04-16,152,USD,EVA Air,0,115
+2026-12-26,טאיפיי ← מקאו,business,2027-04-16,552,USD,STARLUX Airlines,0,115
+2026-12-26,טאיפיי ← גואם,economy,2027-04-16,411,USD,Korean Air,1,515
+2026-12-26,טאיפיי ← גואם,business,2027-04-16,933,USD,Korean Air,1,515
+2026-12-26,טאיפיי ← פורטלנד,economy,2027-04-16,548,USD,United Airlines,1,953
+2026-12-26,טאיפיי ← פורטלנד,premium_economy,2027-04-16,1565,USD,EVA Air + Alaska Airlines,1,1120
+2026-12-26,טאיפיי ← פורטלנד,business,2027-04-16,2650,USD,United Airlines,1,953
+2026-12-26,טאיפיי ← טוקיו,economy,2027-05-10,296,USD,All Nippon Airways,0,195
+2026-12-26,טאיפיי ← טוקיו,premium_economy,2027-05-10,496,USD,STARLUX Airlines,0,205
+2026-12-26,טאיפיי ← טוקיו,business,2027-05-10,739,USD,China Airlines,0,205
+2026-12-26,טאיפיי ← אוסקה,economy,2027-05-10,306,USD,China Airlines,0,165
+2026-12-26,טאיפיי ← אוסקה,premium_economy,2027-05-10,467,USD,STARLUX Airlines,0,165
+2026-12-26,טאיפיי ← אוסקה,business,2027-05-10,752,USD,China Airlines,0,165
+2026-12-26,טאיפיי ← בנגקוק,economy,2027-05-10,173,USD,Thai Airways,0,225
+2026-12-26,טאיפיי ← בנגקוק,premium_economy,2027-05-10,413,USD,STARLUX Airlines,0,240
+2026-12-26,טאיפיי ← בנגקוק,business,2027-05-10,529,USD,Thai Airways,0,225
+2026-12-26,טאיפיי ← סיאול,economy,2027-05-10,189,USD,Korean Air,0,160
+2026-12-26,טאיפיי ← סיאול,premium_economy,2027-05-10,1475,USD,EVA Air + China Southern Airlines,2,1095
+2026-12-26,טאיפיי ← סיאול,business,2027-05-10,465,USD,Korean Air,0,150
+2026-12-26,טאיפיי ← וייטנאם,economy,2027-05-10,142,USD,Vietnam Airlines,0,185
+2026-12-26,טאיפיי ← וייטנאם,premium_economy,2027-05-10,481,USD,EVA Air,0,200
+2026-12-26,טאיפיי ← וייטנאם,business,2027-05-10,315,USD,Vietnam Airlines,0,215
+2026-12-26,טאיפיי ← הונג קונג,economy,2027-05-10,155,USD,China Airlines,0,115
+2026-12-26,טאיפיי ← הונג קונג,business,2027-05-10,497,USD,STARLUX Airlines,0,115
+2026-12-26,טאיפיי ← מקאו,economy,2027-05-10,152,USD,EVA Air,0,115
+2026-12-26,טאיפיי ← מקאו,business,2027-05-10,552,USD,STARLUX Airlines,0,115
+2026-12-26,טאיפיי ← גואם,economy,2027-05-10,411,USD,Korean Air,1,515
+2026-12-26,טאיפיי ← גואם,business,2027-05-10,933,USD,Korean Air,1,515
+2026-12-26,טאיפיי ← פורטלנד,economy,2027-05-10,548,USD,United Airlines,1,942
+2026-12-26,טאיפיי ← פורטלנד,premium_economy,2027-05-10,910,USD,Korean Air + Delta Air Lines,2,1008
+2026-12-26,טאיפיי ← פורטלנד,business,2027-05-10,2549,USD,EVA Air + Air Canada,2,1305
