@@ -1,0 +1,474 @@
+{
+ "טאיפיי ← טוקיו": {
+  "premium_economy": {
+   "2027-01-12": {
+    "p": 835,
+    "a": "STARLUX Airlines",
+    "s": 0,
+    "seen": "2026-12-27",
+    "r": "2027-01-19",
+    "n": 7,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20NRT%20on%202027-01-12%20returning%202027-01-19%20premium%20economy&curr=USD"
+   },
+   "2027-01-28": {
+    "p": 1097,
+    "a": "STARLUX Airlines",
+    "s": 0,
+    "seen": "2026-12-27",
+    "r": "2027-02-11",
+    "n": 14,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20NRT%20on%202027-01-28%20returning%202027-02-11%20premium%20economy&curr=USD"
+   },
+   "2027-02-13": {
+    "p": 727,
+    "a": "STARLUX Airlines",
+    "s": 0,
+    "seen": "2026-12-27",
+    "r": "2027-02-17",
+    "n": 4,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20NRT%20on%202027-02-13%20returning%202027-02-17%20premium%20economy&curr=USD"
+   },
+   "2027-03-01": {
+    "p": 864,
+    "a": "STARLUX Airlines",
+    "s": 0,
+    "seen": "2026-12-27",
+    "r": "2027-03-08",
+    "n": 7,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20NRT%20on%202027-03-01%20returning%202027-03-08%20premium%20economy&curr=USD"
+   }
+  },
+  "business": {
+   "2027-01-12": {
+    "p": 985,
+    "a": "Japan Airlines",
+    "s": 1,
+    "seen": "2026-12-27",
+    "r": "2027-01-19",
+    "n": 7,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20NRT%20on%202027-01-12%20returning%202027-01-19%20business%20class&curr=USD"
+   },
+   "2027-02-13": {
+    "p": 969,
+    "a": "Japan Airlines",
+    "s": 0,
+    "seen": "2026-12-27",
+    "r": "2027-02-17",
+    "n": 4,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20NRT%20on%202027-02-13%20returning%202027-02-17%20business%20class&curr=USD"
+   },
+   "2027-03-01": {
+    "p": 911,
+    "a": "All Nippon Airways",
+    "s": 0,
+    "seen": "2026-12-27",
+    "r": "2027-03-08",
+    "n": 7,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20NRT%20on%202027-03-01%20returning%202027-03-08%20business%20class&curr=USD"
+   },
+   "2027-03-17": {
+    "p": 911,
+    "a": "All Nippon Airways",
+    "s": 0,
+    "seen": "2026-12-27",
+    "r": "2027-03-31",
+    "n": 14,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20NRT%20on%202027-03-17%20returning%202027-03-31%20business%20class&curr=USD"
+   },
+   "2027-04-18": {
+    "p": 987,
+    "a": "All Nippon Airways",
+    "s": 0,
+    "seen": "2026-12-27",
+    "r": "2027-04-25",
+    "n": 7,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20NRT%20on%202027-04-18%20returning%202027-04-25%20business%20class&curr=USD"
+   }
+  }
+ },
+ "טאיפיי ← סיאול": {
+  "business": {
+   "2027-01-12": {
+    "p": 720,
+    "a": "Korean Air",
+    "s": 0,
+    "seen": "2026-12-27",
+    "r": "2027-01-19",
+    "n": 7,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20ICN%20on%202027-01-12%20returning%202027-01-19%20business%20class&curr=USD"
+   },
+   "2027-02-13": {
+    "p": 720,
+    "a": "Korean Air",
+    "s": 0,
+    "seen": "2026-12-27",
+    "r": "2027-02-17",
+    "n": 4,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20ICN%20on%202027-02-13%20returning%202027-02-17%20business%20class&curr=USD"
+   },
+   "2027-04-02": {
+    "p": 1145,
+    "a": "Korean Air",
+    "s": 0,
+    "seen": "2026-12-27",
+    "r": "2027-04-06",
+    "n": 4,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20ICN%20on%202027-04-02%20returning%202027-04-06%20business%20class&curr=USD"
+   },
+   "2027-04-18": {
+    "p": 720,
+    "a": "Korean Air",
+    "s": 0,
+    "seen": "2026-12-27",
+    "r": "2027-04-25",
+    "n": 7,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20ICN%20on%202027-04-18%20returning%202027-04-25%20business%20class&curr=USD"
+   }
+  }
+ },
+ "טאיפיי ← וייטנאם": {
+  "business": {
+   "2027-01-12": {
+    "p": 575,
+    "a": "Vietnam Airlines",
+    "s": 0,
+    "seen": "2026-12-27",
+    "r": "2027-01-19",
+    "n": 7,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20SGN%20on%202027-01-12%20returning%202027-01-19%20business%20class&curr=USD"
+   },
+   "2027-02-13": {
+    "p": 792,
+    "a": "Vietnam Airlines",
+    "s": 0,
+    "seen": "2026-12-27",
+    "r": "2027-02-17",
+    "n": 4,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20SGN%20on%202027-02-13%20returning%202027-02-17%20business%20class&curr=USD"
+   },
+   "2027-03-01": {
+    "p": 616,
+    "a": "Vietnam Airlines",
+    "s": 0,
+    "seen": "2026-12-27",
+    "r": "2027-03-08",
+    "n": 7,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20SGN%20on%202027-03-01%20returning%202027-03-08%20business%20class&curr=USD"
+   },
+   "2027-03-17": {
+    "p": 642,
+    "a": "Vietnam Airlines",
+    "s": 0,
+    "seen": "2026-12-27",
+    "r": "2027-03-31",
+    "n": 14,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20SGN%20on%202027-03-17%20returning%202027-03-31%20business%20class&curr=USD"
+   },
+   "2027-04-18": {
+    "p": 680,
+    "a": "Vietnam Airlines",
+    "s": 0,
+    "seen": "2026-12-27",
+    "r": "2027-04-25",
+    "n": 7,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20SGN%20on%202027-04-18%20returning%202027-04-25%20business%20class&curr=USD"
+   }
+  },
+  "premium_economy": {
+   "2027-01-28": {
+    "p": 746,
+    "a": "China Airlines",
+    "s": 0,
+    "seen": "2026-12-27",
+    "r": "2027-02-11",
+    "n": 14,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20SGN%20on%202027-01-28%20returning%202027-02-11%20premium%20economy&curr=USD"
+   },
+   "2027-02-13": {
+    "p": 746,
+    "a": "China Airlines",
+    "s": 0,
+    "seen": "2026-12-27",
+    "r": "2027-02-17",
+    "n": 4,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20SGN%20on%202027-02-13%20returning%202027-02-17%20premium%20economy&curr=USD"
+   },
+   "2027-03-01": {
+    "p": 746,
+    "a": "China Airlines",
+    "s": 0,
+    "seen": "2026-12-27",
+    "r": "2027-03-08",
+    "n": 7,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20SGN%20on%202027-03-01%20returning%202027-03-08%20premium%20economy&curr=USD"
+   },
+   "2027-03-17": {
+    "p": 746,
+    "a": "EVA Air",
+    "s": 0,
+    "seen": "2026-12-27",
+    "r": "2027-03-31",
+    "n": 14,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20SGN%20on%202027-03-17%20returning%202027-03-31%20premium%20economy&curr=USD"
+   },
+   "2027-04-02": {
+    "p": 746,
+    "a": "China Airlines",
+    "s": 0,
+    "seen": "2026-12-27",
+    "r": "2027-04-06",
+    "n": 4,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20SGN%20on%202027-04-02%20returning%202027-04-06%20premium%20economy&curr=USD"
+   }
+  }
+ },
+ "טאיפיי ← מקאו": {
+  "economy": {
+   "2027-01-12": {
+    "p": 242,
+    "a": "EVA Air",
+    "s": 0,
+    "seen": "2026-12-27",
+    "r": "2027-01-19",
+    "n": 7,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20MFM%20on%202027-01-12%20returning%202027-01-19%20economy&curr=USD"
+   },
+   "2027-02-13": {
+    "p": 235,
+    "a": "STARLUX Airlines",
+    "s": 0,
+    "seen": "2026-12-27",
+    "r": "2027-02-17",
+    "n": 4,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20MFM%20on%202027-02-13%20returning%202027-02-17%20economy&curr=USD"
+   },
+   "2027-03-01": {
+    "p": 235,
+    "a": "STARLUX Airlines",
+    "s": 0,
+    "seen": "2026-12-27",
+    "r": "2027-03-08",
+    "n": 7,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20MFM%20on%202027-03-01%20returning%202027-03-08%20economy&curr=USD"
+   },
+   "2027-04-02": {
+    "p": 395,
+    "a": "STARLUX Airlines",
+    "s": 0,
+    "seen": "2026-12-27",
+    "r": "2027-04-06",
+    "n": 4,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20MFM%20on%202027-04-02%20returning%202027-04-06%20economy&curr=USD"
+   },
+   "2027-04-18": {
+    "p": 241,
+    "a": "STARLUX Airlines",
+    "s": 0,
+    "seen": "2026-12-27",
+    "r": "2027-04-25",
+    "n": 7,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20MFM%20on%202027-04-18%20returning%202027-04-25%20economy&curr=USD"
+   }
+  },
+  "business": {
+   "2027-01-12": {
+    "p": 852,
+    "a": "STARLUX Airlines",
+    "s": 0,
+    "seen": "2026-12-27",
+    "r": "2027-01-19",
+    "n": 7,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20MFM%20on%202027-01-12%20returning%202027-01-19%20business%20class&curr=USD"
+   },
+   "2027-02-13": {
+    "p": 852,
+    "a": "STARLUX Airlines",
+    "s": 0,
+    "seen": "2026-12-27",
+    "r": "2027-02-17",
+    "n": 4,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20MFM%20on%202027-02-13%20returning%202027-02-17%20business%20class&curr=USD"
+   },
+   "2027-03-01": {
+    "p": 852,
+    "a": "STARLUX Airlines",
+    "s": 0,
+    "seen": "2026-12-27",
+    "r": "2027-03-08",
+    "n": 7,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20MFM%20on%202027-03-01%20returning%202027-03-08%20business%20class&curr=USD"
+   },
+   "2027-04-02": {
+    "p": 859,
+    "a": "EVA Air",
+    "s": 0,
+    "seen": "2026-12-27",
+    "r": "2027-04-06",
+    "n": 4,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20MFM%20on%202027-04-02%20returning%202027-04-06%20business%20class&curr=USD"
+   },
+   "2027-04-18": {
+    "p": 852,
+    "a": "STARLUX Airlines",
+    "s": 0,
+    "seen": "2026-12-27",
+    "r": "2027-04-25",
+    "n": 7,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20MFM%20on%202027-04-18%20returning%202027-04-25%20business%20class&curr=USD"
+   }
+  }
+ },
+ "טאיפיי ← פורטלנד": {
+  "business": {
+   "2027-01-12": {
+    "p": 4267,
+    "a": "EVA Air + Air Canada",
+    "s": 2,
+    "seen": "2026-12-27",
+    "r": "2027-01-19",
+    "n": 7,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20PDX%20on%202027-01-12%20returning%202027-01-19%20business%20class&curr=USD"
+   },
+   "2027-02-13": {
+    "p": 4354,
+    "a": "United Airlines",
+    "s": 2,
+    "seen": "2026-12-27",
+    "r": "2027-02-17",
+    "n": 4,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20PDX%20on%202027-02-13%20returning%202027-02-17%20business%20class&curr=USD"
+   }
+  },
+  "economy": {
+   "2027-02-13": {
+    "p": 906,
+    "a": "United Airlines",
+    "s": 1,
+    "seen": "2026-12-27",
+    "r": "2027-02-17",
+    "n": 4,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20PDX%20on%202027-02-13%20returning%202027-02-17%20economy&curr=USD"
+   }
+  },
+  "premium_economy": {
+   "2027-02-13": {
+    "p": 1712,
+    "a": "EVA Air + United Airlines",
+    "s": 2,
+    "seen": "2026-12-27",
+    "r": "2027-02-17",
+    "n": 4,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20PDX%20on%202027-02-13%20returning%202027-02-17%20premium%20economy&curr=USD"
+   }
+  }
+ },
+ "טאיפיי ← פלאו": {
+  "economy": {
+   "2027-01-28": {
+    "p": 837,
+    "a": "China Airlines",
+    "s": 0,
+    "seen": "2026-12-27",
+    "r": "2027-02-11",
+    "n": 14,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20ROR%20on%202027-01-28%20returning%202027-02-11%20economy&curr=USD"
+   },
+   "2027-02-13": {
+    "p": 556,
+    "a": "China Airlines",
+    "s": 0,
+    "seen": "2026-12-27",
+    "r": "2027-02-17",
+    "n": 4,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20ROR%20on%202027-02-13%20returning%202027-02-17%20economy&curr=USD"
+   },
+   "2027-03-01": {
+    "p": 691,
+    "a": "China Airlines",
+    "s": 0,
+    "seen": "2026-12-27",
+    "r": "2027-03-08",
+    "n": 7,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20ROR%20on%202027-03-01%20returning%202027-03-08%20economy&curr=USD"
+   },
+   "2027-03-17": {
+    "p": 520,
+    "a": "China Airlines",
+    "s": 0,
+    "seen": "2026-12-27",
+    "r": "2027-03-31",
+    "n": 14,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20ROR%20on%202027-03-17%20returning%202027-03-31%20economy&curr=USD"
+   }
+  }
+ },
+ "טאיפיי ← גואם": {
+  "economy": {
+   "2027-02-13": {
+    "p": 391,
+    "a": "Korean Air",
+    "s": 1,
+    "seen": "2026-12-27",
+    "r": "2027-02-17",
+    "n": 4,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20GUM%20on%202027-02-13%20returning%202027-02-17%20economy&curr=USD"
+   },
+   "2027-03-01": {
+    "p": 391,
+    "a": "Korean Air",
+    "s": 1,
+    "seen": "2026-12-27",
+    "r": "2027-03-08",
+    "n": 7,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20GUM%20on%202027-03-01%20returning%202027-03-08%20economy&curr=USD"
+   },
+   "2027-03-17": {
+    "p": 391,
+    "a": "Korean Air",
+    "s": 1,
+    "seen": "2026-12-27",
+    "r": "2027-03-31",
+    "n": 14,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20GUM%20on%202027-03-17%20returning%202027-03-31%20economy&curr=USD"
+   },
+   "2027-04-02": {
+    "p": 391,
+    "a": "Korean Air",
+    "s": 1,
+    "seen": "2026-12-27",
+    "r": "2027-04-06",
+    "n": 4,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20GUM%20on%202027-04-02%20returning%202027-04-06%20economy&curr=USD"
+   },
+   "2027-04-18": {
+    "p": 391,
+    "a": "Korean Air",
+    "s": 1,
+    "seen": "2026-12-27",
+    "r": "2027-04-25",
+    "n": 7,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20GUM%20on%202027-04-18%20returning%202027-04-25%20economy&curr=USD"
+   }
+  },
+  "business": {
+   "2027-02-13": {
+    "p": 1235,
+    "a": "United Airlines",
+    "s": 0,
+    "seen": "2026-12-27",
+    "r": "2027-02-17",
+    "n": 4,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20GUM%20on%202027-02-13%20returning%202027-02-17%20business%20class&curr=USD"
+   },
+   "2027-03-17": {
+    "p": 1235,
+    "a": "United Airlines",
+    "s": 0,
+    "seen": "2026-12-27",
+    "r": "2027-03-31",
+    "n": 14,
+    "l": "https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20GUM%20on%202027-03-17%20returning%202027-03-31%20business%20class&curr=USD"
+   }
+  }
+ }
+}
