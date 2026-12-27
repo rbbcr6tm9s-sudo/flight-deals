@@ -28,9 +28,9 @@ import yaml
 
 ROOT = Path(__file__).parent
 DATA = ROOT / "data"
-OBS_FILE = DATA / "observations_v2.csv"
-LATEST_FILE = DATA / "latest_v2.json"
-ALERTED_FILE = DATA / "alerted_v2.json"
+OBS_FILE = DATA / "observations_v3.csv"
+LATEST_FILE = DATA / "latest_v3.json"
+ALERTED_FILE = DATA / "alerted_v3.json"
 DASHBOARD = ROOT / "docs" / "index.html"
 
 CABIN_HE = {
@@ -39,7 +39,7 @@ CABIN_HE = {
     "business": "עסקים",
     "first": "ראשונה",
 }
-OBS_FIELDS = ["scan_date", "route", "cabin", "depart_date", "price", "currency",
+OBS_FIELDS = ["scan_date", "route", "cabin", "depart_date", "return_date", "stay", "price", "currency",
               "airline", "stops", "duration_min"]
 
 
@@ -77,11 +77,34 @@ def dates_for_today(cfg: dict, today: date) -> list[str]:
     return out
 
 
-def google_link(route: dict, cabin: str, day: str, cfg: dict) -> str:
+def is_round_trip(cfg: dict) -> bool:
+    return cfg.get("trip") == "round_trip"
+
+
+def stay_for(day: str, today: date, cfg: dict) -> int | None:
+    """משך שהייה לתאריך יציאה: מתחלף בין האפשרויות לאורך הימים, כך שכולן נבדקות."""
+    if not is_round_trip(cfg):
+        return None
+    stays = [int(x) for x in (cfg.get("stay_days") or [7])]
+    idx = (date.fromisoformat(day).toordinal() + today.toordinal()) % len(stays)
+    return stays[idx]
+
+
+def return_of(day: str, stay: int | None) -> str | None:
+    if not stay:
+        return None
+    return (date.fromisoformat(day) + timedelta(days=stay)).isoformat()
+
+
+def google_link(route: dict, cabin: str, day: str, cfg: dict, ret: str | None = None) -> str:
     cabin_txt = {"economy": "economy", "premium_economy": "premium economy",
                  "business": "business class", "first": "first class"}[cabin]
-    q = (f"Flights from {route['from'][0]} to {route['to'][0]} on {day} "
-         f"one way {cabin_txt}")
+    if ret:
+        q = (f"Flights from {route['from'][0]} to {route['to'][0]} on {day} "
+             f"returning {ret} {cabin_txt}")
+    else:
+        q = (f"Flights from {route['from'][0]} to {route['to'][0]} on {day} "
+             f"one way {cabin_txt}")
     return ("https://www.google.com/travel/flights?q=" + urllib.parse.quote(q)
             + f"&curr={cfg['currency']}")
 
@@ -175,11 +198,12 @@ class GoogleSource:
             self.proxied = True
             print("משתמש ב-ScrapingBee")
 
-    def cheapest(self, route: dict, cabin: str, day: str) -> dict | None:
+    def cheapest(self, route: dict, cabin: str, day: str, ret: str | None = None) -> dict | None:
         segs, trip_type = self.build(
             origin=[self.Airport[c] for c in route["from"]],
             destination=[self.Airport[c] for c in route["to"]],
             departure_date=day,
+            return_date=ret,
         )
         filters = self.FSF(
             trip_type=trip_type,
@@ -191,30 +215,34 @@ class GoogleSource:
         )
         results = self.client.search(filters, top_n=1, currency=self.cfg["currency"])
         preferred = {c.upper() for c in (self.cfg.get("preferred_airlines") or [])}
-        best = None
+        best, best_price = None, None
         for r in results or []:
-            r = r[0] if isinstance(r, tuple) else r
-            if r.price is None:
+            legs_sets = r if isinstance(r, tuple) else (r,)
+            # בהלוך-חזור, המחיר שגוגל מציג בקטע החזור הוא המחיר הכולל של הכרטיס
+            price = legs_sets[-1].price
+            if price is None:
                 continue
             if preferred:
-                codes = {getattr(leg.airline, "name", str(leg.airline)) for leg in r.legs}
-                if not codes & preferred:
+                # כל כיוון חייב לכלול לפחות חברה מועדפת אחת (קטעי המשך בחברות שותפות מותרים)
+                if not all({getattr(leg.airline, "name", str(leg.airline)) for leg in part.legs}
+                           & preferred for part in legs_sets):
                     continue
-            if best is None or r.price < best.price:
-                best = r
+            if best is None or price < best_price:
+                best, best_price = legs_sets, price
         if best is None:
             return None  # אין טיסה של חברה מועדפת בתאריך הזה
         airlines = []
-        for leg in best.legs:
-            name = leg.airline.value if hasattr(leg.airline, "value") else str(leg.airline)
-            if name not in airlines:
-                airlines.append(name)
+        for part in best:
+            for leg in part.legs:
+                name = leg.airline.value if hasattr(leg.airline, "value") else str(leg.airline)
+                if name not in airlines:
+                    airlines.append(name)
         return {
-            "price": round(float(best.price)),
-            "currency": best.currency or self.cfg["currency"],
+            "price": round(float(best_price)),
+            "currency": best[-1].currency or self.cfg["currency"],
             "airline": " + ".join(airlines),
-            "stops": best.stops,
-            "duration_min": best.duration,
+            "stops": max(int(part.stops or 0) for part in best),
+            "duration_min": best[0].duration,
         }
 
 
@@ -227,10 +255,10 @@ class DemoSource:
     def __init__(self, cfg: dict):
         self.cfg = cfg
 
-    def cheapest(self, route: dict, cabin: str, day: str) -> dict | None:
+    def cheapest(self, route: dict, cabin: str, day: str, ret: str | None = None) -> dict | None:
         rb = next((v for k, v in self.ROUTE_BASE.items() if k in route["name"]), 400)
         rnd = random.Random(f"{route['name']}{cabin}{day}{date.today()}")
-        price = rb * self.BASE[cabin] * rnd.uniform(0.8, 1.25)
+        price = rb * self.BASE[cabin] * rnd.uniform(0.8, 1.25) * (1.8 if ret else 1)
         if rnd.random() < 0.03:  # מדי פעם "מציאה"
             price *= 0.55
         return {"price": round(price), "currency": self.cfg["currency"],
@@ -251,7 +279,7 @@ def baseline(history: list[dict], route: str, cabin: str, since: str) -> tuple[f
 def find_deals(cfg: dict, today_obs: list[dict], history: list[dict], today: date) -> list[dict]:
     rules = cfg["deals"]
     since = (today - timedelta(days=rules["history_days"])).isoformat()
-    econ = {(o["route"], o["depart_date"]): o["price"]
+    econ = {(o["route"], o["depart_date"], o.get("return_date")): o["price"]
             for o in today_obs if o["cabin"] == "economy"}
     ratio_key = {"premium_economy": "premium_economy_max_ratio",
                  "business": "business_max_ratio", "first": "first_max_ratio"}
@@ -266,8 +294,9 @@ def find_deals(cfg: dict, today_obs: list[dict], history: list[dict], today: dat
             if drop >= rules["drop_pct"]:
                 reasons.append(f"זול ב-{drop:.0f}% מהרגיל (~{base:.0f})")
         # 2) פרימיום זול ביחס לאקונומי
-        if o["cabin"] in ratio_key and (o["route"], o["depart_date"]) in econ:
-            e = econ[(o["route"], o["depart_date"])]
+        ekey = (o["route"], o["depart_date"], o.get("return_date"))
+        if o["cabin"] in ratio_key and ekey in econ:
+            e = econ[ekey]
             ratio = o["price"] / e if e else 99
             if ratio <= rules[ratio_key[o["cabin"]]]:
                 reasons.append(f"רק פי {ratio:.1f} מאקונומי ({e})")
@@ -287,7 +316,7 @@ def filter_new_alerts(deals: list[dict], alerted: dict, cfg: dict, today: date) 
     fresh = []
     drop = cfg["deals"]["realert_drop_pct"] / 100
     for d in deals:
-        key = f"{d['route']}|{d['cabin']}|{d['depart_date']}"
+        key = f"{d['route']}|{d['cabin']}|{d['depart_date']}|{d.get('return_date') or ''}"
         prev = alerted.get(key)
         if prev is None or d["price"] <= prev * (1 - drop):
             alerted[key] = d["price"]
@@ -319,13 +348,23 @@ def send_telegram(text: str) -> None:
             print("Telegram error:", r.status_code, r.text[:300])
 
 
+def when_text(o: dict, long: bool = False) -> str:
+    fmt = "%d/%m/%y" if long else "%d/%m"
+    out = datetime.strptime(o["depart_date"], "%Y-%m-%d").strftime(fmt)
+    if o.get("return_date"):
+        back = datetime.strptime(o["return_date"], "%Y-%m-%d").strftime(fmt)
+        return f"הלוך {out} · חזור {back} ({o['stay']} לילות)"
+    return out
+
+
 def format_alert(deals: list[dict], cfg: dict, routes_by_name: dict) -> str:
     deals = sorted(deals, key=lambda d: (d["route"], d["cabin"], d["depart_date"]))[:25]
-    lines = [f"✈️ <b>{len(deals)} מציאות חדשות</b>\n"]
+    lines = [f"✈️ <b>{len(deals)} מציאות חדשות</b>\n{price_note(cfg)}\n"]
     for d in deals:
-        dt = datetime.strptime(d["depart_date"], "%Y-%m-%d").strftime("%d/%m/%y")
-        stops = "ישירה" if d["stops"] == 0 else f"{d['stops']} עצירות"
-        link = google_link(routes_by_name[d["route"]], d["cabin"], d["depart_date"], cfg)
+        dt = when_text(d, long=True)
+        stops = "ישירה" if int(d["stops"] or 0) == 0 else f"{d['stops']} עצירות"
+        link = google_link(routes_by_name[d["route"]], d["cabin"], d["depart_date"], cfg,
+                           d.get("return_date"))
         lines.append(
             f"<b>{d['route']}</b> · {CABIN_HE[d['cabin']]}\n"
             f"📅 {dt} · 💰 <b>{d['price']} {d['currency']}</b> · {d['airline']} · {stops}\n"
@@ -333,10 +372,19 @@ def format_alert(deals: list[dict], cfg: dict, routes_by_name: dict) -> str:
     return "\n".join(lines)
 
 
+def price_note(cfg: dict) -> str:
+    """הסבר קצר על המחירים: כיוון אחד / הלוך-חזור, ולכמה נוסעים."""
+    trip = "הלוך-חזור (מחיר כולל לשני הכיוונים)" if is_round_trip(cfg) else "כיוון אחד בלבד"
+    n = int(cfg.get("adults", 1))
+    who = "למבוגר אחד" if n == 1 else f"ל-{n} מבוגרים יחד"
+    return f"💡 כל המחירים: {trip}, {who}, בדולרים"
+
+
 def format_summary(obs: list[dict], ok: int, fail: int, n_deals: int, cfg: dict) -> str:
     """סיכום יומי: הטיסה הזולה ביותר בכל מסלול ומחלקה, עם חברה וקישור."""
     routes_by_name = {r["name"]: r for r in cfg["routes"]}
-    lines = [f"📊 <b>סריקה יומית הסתיימה</b> · {len(obs)} מחירים · {n_deals} מציאות חדשות"]
+    lines = [f"📊 <b>סריקה יומית הסתיימה</b> · {len(obs)} מחירים · {n_deals} מציאות חדשות",
+             price_note(cfg)]
     for r in cfg["routes"]:
         block = []
         for c in route_cabins(r, cfg):
@@ -344,9 +392,10 @@ def format_summary(obs: list[dict], ok: int, fail: int, n_deals: int, cfg: dict)
             if not rows:
                 continue
             b = min(rows, key=lambda o: o["price"])
-            dt = datetime.strptime(b["depart_date"], "%Y-%m-%d").strftime("%d/%m")
+            dt = when_text(b)
             stops = "ישירה" if int(b["stops"] or 0) == 0 else f"{b['stops']} עצירות"
-            link = google_link(routes_by_name[r["name"]], c, b["depart_date"], cfg)
+            link = google_link(routes_by_name[r["name"]], c, b["depart_date"], cfg,
+                               b.get("return_date"))
             block.append(f"• {CABIN_HE[c]} <b>${b['price']}</b> · {dt} · {b['airline']} · {stops} · "
                          f"<a href=\"{link}\">גוגל טיסות</a>")
         if block:
@@ -361,6 +410,7 @@ def build_dashboard(cfg: dict, latest: dict, deals_today: list[dict], updated: s
     template = (ROOT / "dashboard_template.html").read_text(encoding="utf-8")
     payload = {
         "updated": updated,
+        "note": price_note(cfg).replace("💡 ", ""),
         "currency": cfg["currency"],
         "cabins": cfg["cabins"],
         "cabin_he": CABIN_HE,
@@ -369,7 +419,10 @@ def build_dashboard(cfg: dict, latest: dict, deals_today: list[dict], updated: s
                   for r in cfg["routes"]},
         "latest": latest,
         "deals": [{k: d[k] for k in ("route", "cabin", "depart_date", "price",
-                                     "airline", "stops", "reasons")} for d in deals_today],
+                                     "airline", "stops", "reasons")}
+                  | {"l": google_link({r["name"]: r for r in cfg["routes"]}[d["route"]], d["cabin"],
+                                      d["depart_date"], cfg, d.get("return_date") or None),
+                     "r": d.get("return_date") or "", "n": d.get("stay") or ""} for d in deals_today],
     }
     html = template.replace("/*__DATA__*/null",
                             json.dumps(payload, ensure_ascii=False).replace("</", "<\\/"))
@@ -389,10 +442,7 @@ def main() -> int:
     today = datetime.now(timezone.utc).date()
     source = DemoSource(cfg) if args.demo else GoogleSource(cfg)
     days = dates_for_today(cfg, today)
-    first_run = not OBS_FILE.exists() and not args.demo
-    if first_run:
-        print("ריצה ראשונה: בדיקה קטנה על תאריך אחד בלבד")
-        days = days[:1]
+    first_run = False
     if args.limit:
         days = days[: args.limit]
     cap = int(cfg.get("max_requests_per_run", 10**6))
@@ -418,7 +468,9 @@ def main() -> int:
             res = None
             for attempt in range(retries + 1):
                 try:
-                    res = source.cheapest(route, cabin, day)
+                    stay = stay_for(day, today, cfg)
+                    ret = return_of(day, stay)
+                    res = source.cheapest(route, cabin, day, ret)
                     break
                 except Exception as e:  # noqa: BLE001
                     bee = getattr(getattr(getattr(source, "client", None), "client", None), "last_text", None)
@@ -438,7 +490,8 @@ def main() -> int:
                 break
         if res:
             today_obs.append({"scan_date": today.isoformat(), "route": route["name"],
-                              "cabin": cabin, "depart_date": day, **res})
+                              "cabin": cabin, "depart_date": day, "return_date": ret or "",
+                              "stay": stay or "", **res})
             print(f"  ✓ {route['name']} {cabin} {day}: {res['price']} {res['currency']}", flush=True)
         if not args.demo and not getattr(source, "proxied", False):
             time.sleep(args.sleep * random.uniform(0.7, 1.3))
@@ -471,7 +524,10 @@ def main() -> int:
     latest = load_json(LATEST_FILE, {})
     for o in today_obs:
         latest.setdefault(o["route"], {}).setdefault(o["cabin"], {})[o["depart_date"]] = {
-            "p": o["price"], "a": o["airline"], "s": o["stops"], "seen": o["scan_date"]}
+            "p": o["price"], "a": o["airline"], "s": o["stops"], "seen": o["scan_date"],
+            "r": o.get("return_date") or "", "n": o.get("stay") or "",
+            "l": google_link(routes_by_name[o["route"]], o["cabin"], o["depart_date"], cfg,
+                             o.get("return_date") or None)}
     for r in latest.values():  # מחיקת תאריכים שעברו
         for c in r.values():
             for d in [d for d in c if d < today.isoformat()]:

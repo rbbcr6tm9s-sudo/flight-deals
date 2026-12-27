@@ -68,7 +68,7 @@ const fmt=p=>cur+Math.round(p).toLocaleString("en-US");
 const ddmm=s=>s.slice(8,10)+"/"+s.slice(5,7);
 const link=(r,c,d)=>D.links[r][c].replace("DATE",d);
 
-document.getElementById("upd").textContent="עודכן: "+new Date(D.updated).toLocaleString("he-IL",{dateStyle:"short",timeStyle:"short"});
+document.getElementById("upd").textContent=(D.note?D.note+" · ":"")+"עודכן: "+new Date(D.updated).toLocaleString("he-IL",{dateStyle:"short",timeStyle:"short"});
 
 function renderDeals(){
   const el=document.getElementById("deals");
@@ -76,9 +76,9 @@ function renderDeals(){
   const all=[...D.deals].sort((a,b)=>b.reasons.length-a.reasons.length||a.depart_date.localeCompare(b.depart_date));
   const list=showAll?all:all.slice(0,5);
   el.innerHTML=list.map(d=>`<div class="deal">
-    <a href="${link(d.route,d.cabin,d.depart_date)}" target="_blank" style="color:inherit;text-decoration:none">
+    <a href="${d.l||link(d.route,d.cabin,d.depart_date)}" target="_blank" style="color:inherit;text-decoration:none">
     <b>${d.route} · ${D.cabin_he[d.cabin]} · ${fmt(d.price)}</b>
-    <div class="meta">${ddmm(d.depart_date)} · ${d.airline} · ${d.stops?d.stops+" עצירות":"ישירה"}</div>
+    <div class="meta">${ddmm(d.depart_date)}${d.r?" → "+ddmm(d.r)+" ("+d.n+" לילות)":""} · ${d.airline} · ${d.stops?d.stops+" עצירות":"ישירה"}</div>
     <div class="r">${d.reasons.join(" · ")}</div></a></div>`).join("")
     +(all.length>5?`<button class="tab" style="margin-top:8px" onclick="showAll=!showAll;renderDeals()">${showAll?"הצג פחות":"הצג את כל "+all.length}</button>`:"");
 }
@@ -100,7 +100,7 @@ function render(){
   const best=dates.reduce((a,d)=>data[d].p<data[a].p?d:a,dates[0]);
   const dealSet=new Set(D.deals.filter(x=>x.route===route&&x.cabin===cabin).map(x=>x.depart_date));
   let html=`<div class="stat">
-    <div><small>הכי זול</small><span>${fmt(data[best].p)}</span><div class="meta">${ddmm(best)} · ${data[best].a}</div></div>
+    <div><small>הכי זול</small><span>${fmt(data[best].p)}</span><div class="meta">${ddmm(best)}${data[best].r?" → "+ddmm(data[best].r):""} · ${data[best].a}</div></div>
     <div><small>מחיר טיפוסי</small><span>${fmt(prices[Math.floor(prices.length/2)])}</span><div class="meta">חציון ${dates.length} תאריכים</div></div></div>`;
   const months={};dates.forEach(d=>(months[d.slice(0,7)]=months[d.slice(0,7)]||[]).push(d));
   for(const m of Object.keys(months)){
@@ -111,8 +111,8 @@ function render(){
       const ds=`${m}-${String(i).padStart(2,"0")}`, v=data[ds];
       if(!v){cells+=`<div class="day"><span class="n">${i}</span></div>`;continue;}
       const c=v.p<=q1?"c1":v.p>=q3?"c3":"c2";
-      cells+=`<a class="day has ${c} ${dealSet.has(ds)?"deal-day":""}" href="${link(route,cabin,ds)}" target="_blank"
-        title="${v.a} · ${v.s?v.s+' עצירות':'ישירה'}"><span class="n">${i}</span><span class="p">${fmt(v.p)}</span></a>`;
+      cells+=`<a class="day has ${c} ${dealSet.has(ds)?"deal-day":""}" href="${v.l||link(route,cabin,ds)}" target="_blank"
+        title="${v.a} · ${v.s?v.s+' עצירות':'ישירה'}${v.r?' · חזור '+ddmm(v.r)+' ('+v.n+' לילות)':''}"><span class="n">${i}</span><span class="p">${fmt(v.p)}</span></a>`;
     }
     html+=`<div class="month"><h3>${MONTHS[mo-1]} ${y}</h3><div class="grid">${cells}</div></div>`;
   }
