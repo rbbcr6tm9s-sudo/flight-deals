@@ -213,8 +213,11 @@ class GoogleSource:
             seat_type=self.SeatType[cabin.upper()],
             sort_by=self.SortBy.CHEAPEST,
         )
-        results = self.client.search(filters, top_n=1, currency=self.cfg["currency"])
         preferred = {c.upper() for c in (self.cfg.get("preferred_airlines") or [])}
+        if ret:
+            results = self._round_trip(filters, preferred)
+        else:
+            results = self.client.search(filters, top_n=1, currency=self.cfg["currency"])
         best, best_price = None, None
         for r in results or []:
             legs_sets = r if isinstance(r, tuple) else (r,)
@@ -244,6 +247,35 @@ class GoogleSource:
             "stops": max(int(part.stops or 0) for part in best),
             "duration_min": best[0].duration,
         }
+
+
+def _codes(part) -> set:
+    return {getattr(leg.airline, "name", str(leg.airline)) for leg in part.legs}
+
+
+def _round_trip_impl(self, filters, preferred: set) -> list:
+    """הלוך-חזור: בוחרים קודם טיסת הלוך של חברה מועדפת, ורק אותה מרחיבים לטיסות חזור.
+
+    (ברירת המחדל של הספרייה מרחיבה רק את ההלוך הזול ביותר — בדרך כלל לואו-קוסט —
+    ואז כל הצירופים נפסלים בסינון החברות.)
+    """
+    cur = self.cfg["currency"]
+    outs = self.client._fetch_flights(filters, currency=cur, language=None, country=None,
+                                      capture_session=False)
+    if not outs:
+        raise LookupError("no outbound results")
+    outs = [o for o in outs if o.price is not None and (not preferred or _codes(o) & preferred)]
+    outs.sort(key=lambda o: o.price)
+    combos = []
+    for out in outs[:2]:  # לכל היותר 2 הרחבות, כדי לחסוך בקשות
+        combos = self.client._expand_multi_leg([out], filters, top_n=1, currency=cur,
+                                               language=None, country=None)
+        if any(not preferred or _codes(c[-1]) & preferred for c in combos):
+            break
+    return combos
+
+
+GoogleSource._round_trip = _round_trip_impl
 
 
 class DemoSource:
